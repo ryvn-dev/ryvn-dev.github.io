@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ryvn · AI agent developer</title>
+<meta name="description" content="I connect Claude or OpenAI to business workflows, with a person approving before anything is saved, and I review AI-built apps before launch. Demo, measured results and other work.">
+<style>
+  :root { --ink:#111; --mute:#5c5c5c; --line:#d9d9d6; --paper:#fafaf8; --accent:#0b5d4e; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  a { color:var(--accent); text-underline-offset:3px; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+  header { padding:72px 0 40px; border-bottom:1px solid var(--line); }
+  .kicker { font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin:0 0 20px; }
+  h1 { font-size:clamp(34px, 6vw, 60px); line-height:1.04; letter-spacing:-.02em; margin:0 0 24px; font-weight:700; max-width:17ch; }
+  .lead { font-size:clamp(18px, 2.2vw, 22px); max-width:60ch; margin:0 0 28px; }
+  .cta { display:flex; gap:12px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:12px 18px; border:1.5px solid var(--ink); color:var(--ink); text-decoration:none; font-weight:600; font-size:16px; }
+  .btn.solid { background:var(--ink); color:#fff; }
+  .btn:focus-visible, a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  section { padding:56px 0; border-bottom:1px solid var(--line); }
+  h2 { font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); margin:0 0 28px; font-weight:600; }
+  .work { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:36px; align-items:start; padding:28px 0; border-top:1px solid var(--line); }
+  .work:first-of-type { border-top:0; padding-top:0; }
+  .work h3 { font-size:26px; line-height:1.15; letter-spacing:-.01em; margin:0 0 12px; }
+  .work p { margin:0 0 12px; max-width:52ch; }
+  .facts { list-style:none; padding:0; margin:14px 0 0; font-size:15px; color:var(--mute); }
+  .facts li { padding:6px 0; border-top:1px solid var(--line); }
+  .shot { background:#ecece8; border:1px solid var(--line); overflow:hidden; }
+  .shot img, .shot video { display:block; width:100%; height:auto; }
+  .phones { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; }
+  .icons { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; }
+  .icons img { display:block; width:100%; height:auto; border:1px solid var(--line); }
+  .num { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .shot.wide { grid-column:1 / -1; }
+  table { margin-top:0; }
+  table { border-collapse:collapse; width:100%; font-size:15px; }
+  th, td { text-align:left; padding:8px 10px 8px 0; border-top:1px solid var(--line); }
+  th { color:var(--mute); font-weight:600; }
+  .cols { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:32px 40px; }
+  .cols h3 { font-size:18px; margin:0 0 8px; }
+  .cols p { margin:0; color:var(--mute); font-size:16px; }
+  ol.steps { margin:0; padding-left:20px; max-width:62ch; }
+  ol.steps li { padding:6px 0; }
+  footer { padding:40px 0 72px; color:var(--mute); font-size:15px; }
+  @media (max-width:760px) {
+    header { padding:48px 0 32px; }
+    .work, .cols { grid-template-columns:1fr; gap:20px; }
+  }
+  @media (prefers-reduced-motion:reduce) { video { display:none; } .poster-fallback { display:block !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kicker">Ryvn · AI agent developer</p>
+    <h1>Enquiries in. Checked CRM records out.</h1>
+    <p class="lead">I connect Claude or OpenAI to the workflow you already have. The system reads each message, extracts the details and drafts the record. A person approves it before anything is saved.</p>
+    <div class="cta">
+      <a class="btn solid" href="https://github.com/ryvn-dev/enquiry-to-crm-demo">See the demo and its results</a>
+      <a class="btn" href="https://github.com/ryvn-dev">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>Work</h2>
+
+    <article class="work" id="demo">
+      <div>
+        <h3>Enquiry to CRM, with approval</h3>
+        <p>An enquiry email comes in. Claude extracts the contact, the request, the date and the budget, and quotes the sentence each value came from. Code checks every quote against the email. Anything it cannot back up goes to a person.</p>
+        <p>Nothing is written to the CRM until someone presses Approve. Edits are kept in an audit log next to the model's original value.</p>
+        
+        <ul class="facts">
+          <li>Next.js, TypeScript, Claude API</li>
+          <li><a href="https://github.com/ryvn-dev/enquiry-to-crm-demo">Source code, test cases and results</a></li>
+        </ul>
+      </div>
+      <div>
+        <table>
+          <caption style="text-align:left;color:var(--mute);font-size:14px;padding-bottom:6px">Measured on 24 sample enquiries (replay of recorded Claude outputs)</caption>
+          <tr><th>Check</th><th class="num">Result</th></tr>
+          <tr><td>Fields matching the hand-written answers</td><td class="num">262 of 264</td></tr>
+          <tr><td>Values backed by a verbatim quote from the email</td><td class="num">189 of 189</td></tr>
+          <tr><td>Sent to the right route (approve, needs attention, discard)</td><td class="num">24 of 24</td></tr>
+          <tr><td>Marked ready when a person should have looked first</td><td class="num">0</td></tr>
+        </table>
+        <p style="font-size:15px;color:var(--mute);margin-top:12px">The two misses: one complaint counted as two requests, and a phishing email given a date ("within 24 hours"). The sample emails are short and I wrote them myself, so treat this as a check that the pipeline works, not as a promise for your inbox. Your first milestone uses your own examples.</p>
+      </div>
+      <div class="shot wide"><picture><source media="(max-width:760px)" srcset="assets/demo-review-phone.png"><img src="assets/demo-review.png" alt="Review screen: the email on the left with quoted passages highlighted, the draft CRM record on the right with evidence under each field and an approve button"></picture></div>
+    </article>
+
+    <article class="work" id="ledger">
+      <div>
+        <h3>Bookkeeping app for a small business</h3>
+        <p>A mobile-first ledger used every working day: daily entry per client, prices, payments, monthly statements and statistics.</p>
+        <p>The people who type in the numbers are older and work on a phone, so the entry screens use large type, a large keypad and one decision per screen.</p>
+        <ul class="facts">
+          <li>Next.js, Supabase (Postgres, row-level security), Vercel</li>
+        </ul>
+      </div>
+      <div class="phones"><!-- LEDGER_SHOTS --></div>
+    </article>
+
+    <article class="work" id="section3d">
+      <div>
+        <h3>Scroll-driven 3D section for a product website</h3>
+        <p>Sixteen animated scenes of a restaurant, front of house and kitchen, modelled and rendered in Blender and tied to scroll position.</p>
+        <p>Each scene ships with per-frame camera and anchor data, so the page can pin labels to objects as they move.</p>
+        <ul class="facts">
+          <li>Blender, Python, ffmpeg, per-frame JSON export</li>
+        </ul>
+      </div>
+      <div class="shot">
+        <video src="assets/3d-section-loop.mp4" poster="assets/3d-section-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Camera moving through a rendered restaurant dining room"></video>
+        <img class="poster-fallback" src="assets/3d-section-poster.jpg" alt="Rendered restaurant dining room with highlighted tables" style="display:none">
+      </div>
+    </article>
+
+    <article class="work" id="effects">
+      <div>
+        <h3>TikTok AR effects</h3>
+        <p>Published camera effects with face tracking and game logic: a singing game that reads pitch, a reaction game and a beauty filter.</p>
+        <ul class="facts">
+          <li>Effect House, JavaScript, Blender for assets</li>
+        </ul>
+      </div>
+      <div class="icons">
+        <img src="assets/effect-game-05-burger-road.png" alt="Icon of a singing burger game effect">
+        <img src="assets/effect-game-09-mood-swing-solo.png" alt="Icon of an animal audition game effect">
+        <img src="assets/effect-beauty-01-korean-cutie.png" alt="Icon of a beauty filter effect">
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What I take on</h2>
+    <div class="cols">
+      <div><h3>LLM workflows</h3><p>Claude API, OpenAI API, structured extraction, tool use, MCP servers, retrieval over your documents, evaluation sets.</p></div>
+      <div><h3>Agent harness on Claude Code</h3><p>Context engineering, project instructions, skills, hooks, subagents, review gates, evals.</p></div>
+      <div><h3>Review and repair of existing apps</h3><p>For apps built quickly with AI tools: sign-in, row-level security, data isolation between customers, money calculations, backups. A written report ranked by risk before any change.</p></div>
+      <div><h3>Web, mobile, cloud</h3><p>Next.js, React, TypeScript, Supabase, Postgres, Flutter. AWS, GCP, containers, multi-tenant systems.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How a first job goes</h2>
+    <ol class="steps">
+      <li>You send the workflow in one paragraph and two or three real examples, with private details removed.</li>
+      <li>I reply with the fields, the destination, the test cases and a fixed price for the first milestone.</li>
+      <li>You get a working version to try on your own examples, then changes, then handover notes.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Ryvn · <a href="https://github.com/ryvn-dev">GitHub</a></div>
+</footer>
+</body>
+</html>
