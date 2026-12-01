@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-time 3D and shaders for product pages · Hao-Cheng Lo</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="How the live picture on the home page is made: one fragment shader, glass, light and a painted wall worked out per pixel in the browser, with no meshes, textures or libraries.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#121212">
+<link rel="preload" href="../assets/fonts/InstrumentSans-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="page-hero on-ink">
+  <header class="site-head">
+    <div class="wrap">
+      <a class="wordmark" href="../">Hao-Cheng Lo</a>
+      <nav class="nav" aria-label="Pages">
+        <a href="../review/">Review</a>
+        <a href="../enquiries/">Enquiries</a>
+        <a href="./" aria-current="page">Graphics</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap page-hero__grid">
+    <div class="page-hero__text">
+      <h1 class="display lines"><span class="line"><span data-line style="--i:0">Real-time</span></span><span class="line"><span data-line style="--i:1">graphics</span></span></h1>
+      <p class="job-quote" data-load style="--d:420ms">Real-time 3D and shaders for product pages.</p>
+      <p class="lead" data-load style="--d:520ms">The picture at the top of the home page is not a video. It is one fragment shader, worked out pixel by pixel in your browser, every frame.</p>
+      <div class="actions" data-load style="--d:680ms">
+        <a class="button button--yellow" href="../">See it live</a>
+        <a class="text-link" href="../shaders/hero.frag">View source</a>
+      </div>
+    </div>
+    <figure class="page-hero__art poster-frame" data-load style="--d:420ms">
+      <img src="../assets/hero-poster.jpg" width="2560" height="1408" decoding="async" fetchpriority="high" alt="A still frame of the home page's live picture.">
+      <figcaption class="small muted" style="margin-top:0.75rem">A still frame. The live version runs on the home page.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<main id="main">
+
+<section class="section" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 class="head" id="how-title">How the picture is made</h2>
+      <p>No meshes, no textures, no libraries. A glass block in a gallery, in front of a wall painting, all of it described by formulas.</p>
+    </div>
+    <div class="techs">
+      <div class="tech" data-reveal>
+        <h3 class="title">One formula for the glass</h3>
+        <p>The block is a signed distance function: a slab with one edge rounded and one edge cut at 45 degrees. One solid gives flat faces, a prism and a lens.</p>
+        <p class="fn">sdGlass()</p>
+      </div>
+      <div class="tech" data-reveal>
+        <h3 class="title">Light that bends and splits</h3>
+        <p>Each ray refracts into the glass, is traced through it to the far face and refracts out; the reflection inside is traced too, with total internal reflection. Six wavelengths with a flint-like index split the light into colour, and the glass absorbs along the path.</p>
+        <p class="fn">glass() inside()</p>
+      </div>
+      <div class="tech" data-reveal>
+        <h3 class="title">A light that follows you</h3>
+        <p>The key light follows your pointer, eased so it drifts rather than jumps. The glass reflects the room and a studio softbox that moves with that light.</p>
+        <p class="fn">light()</p>
+      </div>
+      <div class="tech" data-reveal>
+        <h3 class="title">A shadow with light in it</h3>
+        <p>A soft shadow from the same formula. Light through the flat glass is thinned and coloured, with a dark rim; light through the rounded edge is focused into a bright band, a little differently for each colour. That caustic is an approximation, not a photon simulation, and the source says so.</p>
+        <p class="fn">glassShadow()</p>
+      </div>
+      <div class="tech" data-reveal>
+        <h3 class="title">Painted edges that stay clean</h3>
+        <p>The painting is a handful of 2D distance functions on the wall. Its edges are filtered against the size of each pixel instead of being drawn several times over, including where you see it through the glass.</p>
+        <p class="fn">cover()</p>
+      </div>
+      <div class="tech" data-reveal>
+        <h3 class="title">Colour that keeps its hue</h3>
+        <p>Khronos PBR Neutral tone mapping keeps flat, saturated paint at its own hue, then an exact sRGB encode, a little paper grain and dither against banding.</p>
+        <p class="fn">toneMap()</p>
+      </div>
+      <div class="tech" data-reveal>
+        <h3 class="title">A budget it cannot overrun</h3>
+        <p>Every loop has a fixed upper bound, so the worst case per pixel is known before it runs; the count is written at the top of the file. The page lowers its render scale when frames slow down, stops drawing when the picture is off screen or the tab is hidden, and shows a still frame without WebGL2 or when you prefer reduced motion.</p>
+        <p class="fn">adapt()</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section on-bone" aria-labelledby="source-title">
+  <div class="wrap source__grid">
+    <div class="source__text" data-reveal>
+      <h2 class="head" id="source-title">Read the source</h2>
+      <p>The file is written to be read: its opening comment is a map of the whole picture, with the function that does each part.</p>
+      <p class="small muted" data-shader-meta>The opening comment of shaders/hero.frag.</p>
+      <div class="actions"><a class="button" href="../shaders/hero.frag">Open the whole file</a></div>
+    </div>
+    <div class="source__code" data-reveal style="--i:1">
+      <pre class="code" tabindex="0" aria-label="Opening comment of the shader file" data-shader-head data-src="../shaders/hero.frag">Open shaders/hero.frag to read the file.</pre>
+    </div>
+  </div>
+</section>
+
+<section class="section on-bone" aria-labelledby="scroll3d-title">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 class="head" id="scroll3d-title">A scroll-driven 3D section for a product site</h2>
+      <p>Sixteen animated scenes, modelled and rendered in Blender and tied to scroll position, with per-frame data that pins each label to its object.</p>
+    </div>
+    <figure data-reveal>
+      <video controls muted loop playsinline preload="none" poster="../assets/3d-section-poster.jpg" src="../assets/3d-section-loop.mp4" style="display:block;width:100%;height:auto" aria-describedby="scroll3d-cap"></video>
+      <figcaption id="scroll3d-cap">A short loop from the section. Pre-rendered frames, not real-time.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="effects-title">
+  <div class="wrap effects-split">
+    <div class="effects-split__text" data-reveal>
+      <h2 class="head" id="effects-title">Published camera effects</h2>
+      <p>Built with face tracking and game logic.</p>
+    </div>
+    <div class="effects effects--page" data-reveal>
+      <figure><img src="../assets/effect-game-05-burger-road.png" width="360" height="360" decoding="async" alt="Icon of a singing burger game effect"><figcaption>A singing game that reads pitch</figcaption></figure>
+      <figure><img src="../assets/effect-game-09-mood-swing-solo.png" width="360" height="360" decoding="async" alt="Icon of a game effect"><figcaption>A camera game</figcaption></figure>
+      <figure><img src="../assets/effect-beauty-01-korean-cutie.png" width="360" height="360" decoding="async" alt="Icon of a beauty filter effect"><figcaption>A beauty filter</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot on-ink">
+  <div class="wrap foot__grid">
+    <p class="foot__q">What do you need done?</p>
+    <nav class="foot__jobs" aria-label="Jobs">
+      <a href="../review/" style="--k:var(--ultra)"><span>Launch the app we built with AI, without a security or money bug</span></a>
+      <a href="../enquiries/" style="--k:var(--verm)"><span>Turn incoming enquiries into checked records, with a person approving</span></a>
+      <a href="./" style="--k:var(--yellow)"><span>Real-time 3D and shaders for product pages</span></a>
+    </nav>
+    <div class="foot__meta">
+      <span>Static pages. No trackers, no cookies, nothing loaded from other sites.</span>
+      <span>Type: Instrument Sans, SIL Open Font License.</span>
+      <a href="https://github.com/ryvn-dev">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/site.js" defer></script>
+<script src="../js/source.js" defer></script>
+</body>
+</html>

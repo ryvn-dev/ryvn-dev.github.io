@@ -1,0 +1,12 @@
+Fonts used by this site (self-hosted, no font CDN)
+
+InstrumentSans-wdth-wght.woff2
+  Family:   Instrument Sans (variable: width 75-100, weight 400-700), upright only
+  Licence:  SIL Open Font License 1.1, copy in OFL-InstrumentSans.txt
+  Project:  https://github.com/Instrument/instrument-sans
+  File URL: https://raw.githubusercontent.com/Instrument/instrument-sans/master/fonts/webfonts/InstrumentSans%5Bwdth%2Cwght%5D.woff2
+  Licence URL: https://raw.githubusercontent.com/Instrument/instrument-sans/master/OFL.txt
+  Last commit touching the file at download time: 24690a4ab2f92d45aa23246abeba515712145d75 (2023-04-12)
+  Downloaded: 2026-12-01, unmodified (88,784 bytes)
+
+Code blocks use the visitor's system monospace font; nothing is downloaded for them.

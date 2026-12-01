@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-launch review checklist · Hao-Cheng Lo</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="What a pre-launch review checks, group by group.">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="../assets/fonts/InstrumentSans-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<!-- Generated from templates/review-checklist.md by md2html.py; edit the Markdown, then regenerate. -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="../">Hao-Cheng Lo</a>
+    <nav class="nav" aria-label="Pages">
+      <a href="./" aria-current="true">Review</a>
+      <a href="../enquiries/">Enquiries</a>
+      <a href="../graphics/">Graphics</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="doc">
+  <div class="wrap doc__grid">
+    <aside class="doc__aside" aria-label="About this document">
+      <p><a href="./">&larr; Pre-launch review</a></p>
+      <p class="muted">What a pre-launch review checks, group by group.</p>
+
+    </aside>
+    <article class="doc__body">
+<h1>Pre-launch review checklist</h1>
+<p class="doc__sub">Next.js + Supabase apps built with AI assistants</p>
+<p>Each item is reported as: confirmed by reading / needs a live check / not checked. Every finding gets a severity, a location, why it matters and a fix.</p>
+<h2>1. Who can get in</h2>
+<ul><li>Every page, server action and route handler checks the session before doing anything.</li><li>Sign-in rules are enforced in the database as well as on the sign-in screen (allowed domains, roles).</li><li>Password length, leaked-password check, two-step login, rate limit or lockout on sign-in.</li><li>Test-only and admin-only pages cannot be reached in production.</li></ul>
+<h2>2. Who can see whose data</h2>
+<ul><li>Row-level security is on for every table, and every policy tests membership, not just "signed in".</li><li>The admin (service-role) key is never used in code a browser request can reach.</li><li>Privileged database functions pin their search path and check the caller before acting.</li><li>Storage buckets and file URLs follow the same rules as the tables.</li><li>One customer cannot read or change another customer's rows: tried, not assumed.</li></ul>
+<h2>3. Money and numbers</h2>
+<ul><li>Amounts are stored in whole minor units, never floating point.</li><li>Totals are computed in one place on the server and re-checked before anything is issued or charged.</li><li>A missing price or rate blocks the operation; it is never treated as zero.</li><li>A retry, double tap or webhook replay cannot create a second payment, invoice or credit.</li><li>Issued documents and payments are added, never edited; corrections leave a trail.</li><li>Day and month boundaries use the business's time zone everywhere.</li></ul>
+<h2>4. Outside services</h2>
+<ul><li>Webhooks verify signatures and are safe to receive twice.</li><li>A timeout from a payment or accounting service does not lead to a duplicate on retry.</li><li>Secrets are not in the client bundle, the repository or its history.</li></ul>
+<h2>5. When things fail</h2>
+<ul><li>Production data is isolated from preview, local and test activity.</li><li>Backups exist, and a restore has been tried once.</li><li>Schema changes are additive or rehearsed; none drops data without a way back.</li><li>Errors reach the owner, not only the user.</li><li>Uploads and imports have size and cost limits.</li></ul>
+<h2>6. Whether it stays correct</h2>
+<ul><li>Tests run automatically before deploy, and deploy only ships what passed.</li><li>Database rules and functions are exercised against a real database, not only read as text.</li><li>A new developer can set up, deploy and migrate from the README.</li></ul>
+<h2>What you receive</h2>
+<p>A written report: a verdict in plain words, findings ranked by risk, what was checked and found fine, what was not checked and the live test that would settle it.</p>
+    </article>
+  </div>
+</main>
+<footer class="foot on-ink">
+  <div class="wrap foot__grid">
+    <p class="foot__q">What do you need done?</p>
+    <nav class="foot__jobs" aria-label="Jobs">
+      <a href="../review/" style="--k:var(--ultra)"><span>Launch the app we built with AI, without a security or money bug</span></a>
+      <a href="../enquiries/" style="--k:var(--verm)"><span>Turn incoming enquiries into checked records, with a person approving</span></a>
+      <a href="../graphics/" style="--k:var(--yellow)"><span>Real-time 3D and shaders for product pages</span></a>
+    </nav>
+    <div class="foot__meta">
+      <span>Static pages. No trackers, no cookies, nothing loaded from other sites.</span>
+      <span>Type: Instrument Sans, SIL Open Font License.</span>
+      <a href="https://github.com/ryvn-dev">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

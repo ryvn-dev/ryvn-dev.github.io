@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample review report · Hao-Cheng Lo</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="A real review report with the identifying details removed.">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="../assets/fonts/InstrumentSans-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<!-- Generated from sample-review/sample-report.md by md2html.py; edit the Markdown, then regenerate. -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="wordmark" href="../">Hao-Cheng Lo</a>
+    <nav class="nav" aria-label="Pages">
+      <a href="./" aria-current="true">Review</a>
+      <a href="../enquiries/">Enquiries</a>
+      <a href="../graphics/">Graphics</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="doc">
+  <div class="wrap doc__grid">
+    <aside class="doc__aside" aria-label="About this document">
+      <p><a href="./">&larr; Pre-launch review</a></p>
+      <p class="muted">A real review report with the identifying details removed.</p>
+
+    </aside>
+    <article class="doc__body">
+<h1>Independent review<span class="sr-only">:</span></h1>
+<p class="doc__sub">A bookkeeping app for a small business</p>
+<div class="note"><p><strong>What this is:</strong> a sample of my review report format. It comes from a real review of a production bookkeeping app, with the identifying details removed.</p><p><strong>How to read it:</strong> read the summary first. Each finding then gives a severity, where it is, what is wrong, why it matters, a fix, and an evidence label: confirmed by reading the code, or needing a live check.</p></div>
+<p><strong>Stack.</strong> Next.js, TypeScript, Supabase (Postgres with row-level security), hosted on Vercel. The code was built largely with AI assistants.</p>
+<p><strong>Method.</strong> Read-only review of the repository: database migrations, server code, route handlers, tests and scripts. I ran no code and opened no live systems. Anything that needs a dashboard or a live test is marked so.</p>
+<p><strong>Evidence labels.</strong> <em>Confirmed by reading</em>: the code path is unambiguous. <em>Needs a live check</em>: the code points there, but a named live test must settle it.</p>
+<h2>Summary</h2>
+<p><strong>Verdict.</strong> The application code is in good shape. It is better than most apps of this size. Every one of about 30 database tables has row-level security. That means the database itself decides which rows a signed-in person may see or change. Access depends on membership, not just "signed in". The app never uses the database's all-powerful admin key. Every page, server action and route checks the session first, and a test reads the code to enforce that. Money is stored as whole currency units in integer columns. Retries and double taps cannot record a payment, a customer or a statement twice.</p>
+<p>The real risks are <strong>around</strong> the code: where the data lives, whether it can be restored, how sign-in is hardened, and whether the tests ever run automatically. None of these shows up as a bug in a file. Each one could still cost the business its books.</p>
+<p><strong>Findings:</strong> 0 critical · 1 high · 5 medium · 11 low.</p>
+<p><strong>Top 5 to fix</strong></p>
+<ol><li><strong>High: production data is not isolated from non-production work.</strong></li><li><strong>Medium: no visible backup or restore plan.</strong></li><li><strong>Medium: sign-in hardening lives in settings that the code does not show.</strong></li><li><strong>Medium: no automatic test gate before deploy.</strong></li><li><strong>Medium: the database rules are tested as text, never run.</strong></li></ol>
+<h2>Findings</h2>
+<h3>1. High: production data is not isolated from non-production work</h3>
+<ul><li><strong>Why high.</strong> One mistaken tool run can change or delete the real books. The project's own notes say this has already happened in a small way.</li><li><strong>Evidence.</strong> Confirmed by reading (the code is designed this way). Needs a live check of which database each environment points to.</li><li><strong>What is wrong.</strong> Production shares its data store with activity that should never touch it. Safety rests on guard code inside the tools, not on separation.</li><li><strong>Why it matters.</strong> Test leftovers can end up in real totals. A cleanup step can remove real history. A schema change gets no rehearsal before it reaches the live books.</li><li><strong>Fix.</strong> Give production its own isolated environment. Run every test and tool against a separate one. Keep production admin credentials out of everyday use. Rehearse every schema change on staging first.</li></ul>
+<h3>2. Medium: no visible backup or restore plan</h3>
+<ul><li><strong>Evidence.</strong> Needs a live check of the hosting plan's backup settings, plus one test restore.</li><li><strong>Where.</strong> No backup, export or restore tooling anywhere in the repository. No scheduled jobs.</li><li><strong>Why it matters.</strong> When an accident happens (see 1), the only way back is whatever the plan keeps. On some plans that is nothing.</li><li><strong>Fix.</strong> Turn on the plan's backups. Add a nightly export to storage the owner controls. Write a one-page restore runbook and try it once.</li></ul>
+<h3>3. Medium: sign-in hardening lives in settings that the code does not show</h3>
+<ul><li><strong>Evidence.</strong> Needs a live check of the production auth settings. The repository's local auth config allows 6-character passwords and has two-step (TOTP) login off.</li><li><strong>Where.</strong> The local auth config file. The sign-in server action (about 30 lines) has no rate limit of its own. Account names map to predictable sign-in identifiers.</li><li><strong>Why it matters.</strong> Sign-in is the one door to every customer's money. Weak passwords plus no limit on guessing put all the books at risk.</li><li><strong>Fix.</strong> Require 12+ characters and turn on leaked-password checks. Turn on TOTP. Add a lockout or captcha.</li></ul>
+<h3>4. Medium: no automatic test gate before deploy</h3>
+<ul><li><strong>Evidence.</strong> Confirmed by reading: no CI config, no git hooks, and the deploy script runs no tests. Needs a live check of the hosting build settings.</li><li><strong>Why it matters.</strong> About 290 test files exist, including the one that proves every page checks the session. They only protect production if they run.</li><li><strong>Fix.</strong> Add a CI job that runs type-check, lint and tests on every push. Deploy only commits that passed.</li></ul>
+<h3>5. Medium: the database rules are tested as text, never run</h3>
+<ul><li><strong>Evidence.</strong> Confirmed by reading.</li><li><strong>Where.</strong> About 60 database functions and all access policies. The test files check the SQL text. The scripts that exercise them for real run against the shared live database (see 1).</li><li><strong>Why it matters.</strong> A change to a money function could pass every test and still be wrong.</li><li><strong>Fix.</strong> Add a test job that starts a throwaway local Postgres, applies every migration, and runs the access and function scenarios there.</li></ul>
+<h3>6. Medium: a new developer has no map</h3>
+<ul><li><strong>Evidence.</strong> Confirmed by reading. The README is the unchanged framework template. The code cites design documents that are not in the repository.</li><li><strong>Fix.</strong> Write a one-page README: setup, environment variable names, environments, deploy, migrations, user admin.</li></ul>
+<h3>Low findings (summarised)</h3>
+<ol start="7"><li><strong>Two member lists.</strong> The app and the database keep separate member lists that can drift. The database list is the real gate, so data stays safe, but states can be confusing. <em>Confirmed by reading.</em></li><li><strong>Deleting a customer can remove its issued statements.</strong> A cascade bypasses the "never delete" rule, and that table has no audit trail. It only happens for a customer with no other activity. Fix: make the delete fail instead. <em>Confirmed by reading.</em></li><li><strong>Last save wins.</strong> When two people edit the same price or opening balance, the later save silently replaces the earlier one. The audit log keeps both. <em>Confirmed by reading.</em></li><li><strong>No cap on a unit price.</strong> A typing slip with extra zeros is accepted and only shows up later on a statement. <em>Confirmed by reading.</em></li><li><strong>Spreadsheet import.</strong> There is no limit on unpacked size or decryption cost. Only signed-in users can reach it. <em>Needs a live check</em> with a crafted file on a preview deployment.</li><li><strong>No browser security headers.</strong> No content security policy and no anti-framing header. <em>Needs a live check</em> of what the host adds.</li><li><strong>No error reporting.</strong> Users see errors, but the owner is never told. <em>Confirmed by reading.</em></li><li><strong>A misleading migration header.</strong> It says "draft, not applied" but has been applied. <em>Confirmed by reading.</em></li><li><strong>Two parallel price tables.</strong> They are kept in step by database triggers, so a new developer must learn both. <em>Confirmed by reading.</em></li><li><strong>A few very large screen files.</strong> The largest is about 2,300 lines. <em>Confirmed by reading.</em></li><li><strong>Other projects' identifiers in the code.</strong> A domain and a hosting project id, both in comments or constants. These are not secrets. <em>Confirmed by reading.</em></li></ol>
+<h2>What was checked and found fine</h2>
+<p><strong>Security.</strong></p>
+<ul><li>Sign-in rules are enforced in the request middleware, in every server entry point and in the database. An empty allow-list lets nobody in.</li><li>Row-level security is on for every table, and every policy requires membership.</li><li>Default platform grants are revoked, and grants are least-privilege, down to single columns.</li><li>The admin key is absent from the app.</li><li>Every privileged database function pins its search path and checks a secret or membership before acting.</li><li>Routes check the request's origin and content type before the session.</li><li>Test-only pages return "not found" in production and also require sign-in.</li><li>No key-shaped strings are in the code or its git history.</li><li>Upload sizes are capped before the body is read. Passwords for protected files are used once and never stored.</li><li>The guest upload path uses a long random secret. Only its hash is stored, in a host-only, script-proof cookie. It has a daily cap and expires when idle.</li></ul>
+<p><strong>Money.</strong></p>
+<ul><li>Whole-unit integers end to end. Unsafe or fractional values are refused, never rounded.</li><li>Totals are computed in one place on the server and re-checked against what the user saw before a statement is issued.</li><li>A missing price blocks issuing; it is never treated as zero.</li><li>Business-day boundaries use the business's own time zone in both the database and the code.</li><li>Payments and issued statements are never edited, only added. Any later change that makes an issued statement wrong is flagged for reissue.</li><li>Every important write carries an id, so a retry cannot create a duplicate.</li><li>Multi-row writes run as single database transactions.</li><li>Large reads page past the API's per-request row cap.</li></ul>
+<p><strong>Reliability.</strong> Every migration is additive; none drops a table or a column. Errors map to plain messages, and "no answer" is kept apart from "signed out". The data-entry screen has an offline outbox that asks before overwriting someone else's change.</p>
+<p><strong>Maintainability.</strong> Clear split between screens and pure logic. TypeScript strict mode. Database calls are confined to a few files, enforced by a test. Strong unit tests on the money logic.</p>
+<h2>Access rules by table group</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on narrow screens"><table class="data"><thead><tr><th scope="col">Table group</th><th scope="col">Row-level security</th><th scope="col">Signed-in members may</th><th scope="col">Signed-out visitors</th></tr></thead><tbody><tr><td>Customers, products, prices, daily quantities</td><td>on</td><td>read and write</td><td>nothing</td></tr><tr><td>Payments, opening balances</td><td>on</td><td>add, read, delete payments (never edit)</td><td>nothing</td></tr><tr><td>Issued statements, imported files</td><td>on</td><td>add and read only</td><td>nothing</td></tr><tr><td>Statement notes, extras, layouts</td><td>on</td><td>read and write (some column-limited)</td><td>nothing</td></tr><tr><td>Members, audit log</td><td>on</td><td>read only</td><td>nothing</td></tr><tr><td>Guest upload links and devices</td><td>on</td><td>read, create, stop</td><td>only through checked functions</td></tr></tbody></table></div>
+<h2>Not checked</h2>
+<p>Production dashboard settings (auth, backups, environment variables, build command). Runtime behaviour. Known vulnerabilities in dependencies. Each live check named above is still open.</p>
+    </article>
+  </div>
+</main>
+<footer class="foot on-ink">
+  <div class="wrap foot__grid">
+    <p class="foot__q">What do you need done?</p>
+    <nav class="foot__jobs" aria-label="Jobs">
+      <a href="../review/" style="--k:var(--ultra)"><span>Launch the app we built with AI, without a security or money bug</span></a>
+      <a href="../enquiries/" style="--k:var(--verm)"><span>Turn incoming enquiries into checked records, with a person approving</span></a>
+      <a href="../graphics/" style="--k:var(--yellow)"><span>Real-time 3D and shaders for product pages</span></a>
+    </nav>
+    <div class="foot__meta">
+      <span>Static pages. No trackers, no cookies, nothing loaded from other sites.</span>
+      <span>Type: Instrument Sans, SIL Open Font License.</span>
+      <a href="https://github.com/ryvn-dev">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
