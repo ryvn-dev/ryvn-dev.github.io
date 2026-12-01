@@ -7,273 +7,387 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="A read-only review of an app built with AI assistants before real users and real money go on it: who can get in, who can see whose data, whether the money adds up, what happens when something fails.">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#1b3fd1">
+<meta name="theme-color" content="#f3eee3">
 <link rel="preload" href="../assets/fonts/InstrumentSans-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="../css/review.css">
+<script>/* arm the "not yet drawn" marks only when motion is allowed; if review.js never runs, show everything */
+(function (d) { var m = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!m && 'IntersectionObserver' in window) { d.classList.add('rv-arm');
+    setTimeout(function () { if (!window.rvReady) d.classList.remove('rv-arm'); }, 4000); } })(document.documentElement);</script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
+<body class="rv">
+<a class="rv-skip" href="#main">Skip to content</a>
 
-<div class="page-hero on-ultra">
-  <header class="site-head">
-    <div class="wrap">
-      <a class="wordmark" href="../">Hao-Cheng Lo</a>
-      <nav class="nav" aria-label="Pages">
-        <a href="./" aria-current="page">Review</a>
-        <a href="../enquiries/">Enquiries</a>
-        <a href="../graphics/">Graphics</a>
-      </nav>
-    </div>
-  </header>
-  <div class="wrap page-hero__grid">
-    <div class="page-hero__text">
-      <h1 class="display lines"><span class="line"><span data-line style="--i:0">Pre-launch</span></span><span class="line"><span data-line style="--i:1">review</span></span></h1>
-      <p class="job-quote" data-load style="--d:420ms">&ldquo;Launch the app we built with AI, without a security or money bug.&rdquo;</p>
-      <p class="support" data-load style="--d:520ms">AI assistants get an app to "it works on my screen" fast. What they do not give you is someone who did not write the code checking it against a written definition of correct.</p>
-      <p class="support" data-load style="--d:620ms">I read the code and the database setup, read-only, and report what stands between the app and real users: who can get in, who can see whose data, whether the money adds up, and what happens when something fails. Then I fix what you choose.</p>
-      <div class="actions" data-load style="--d:720ms">
-        <a class="button button--paper" href="sample-report.html">Read a sample report</a>
-        <a class="text-link" href="checklist.html">The full checklist</a>
-      </div>
-    </div>
-    <div class="page-hero__art page-hero__art--stack" data-load style="--d:420ms">
-      <div class="sheet" data-ui>
-        <p class="sheet__title">One-page definition</p>
-        <p class="sheet__meta">Sent before any quote, agreed in writing before a price is given.</p>
-        <ol class="sheet__cols">
-          <li>The job, in your words</li>
-          <li>What "done" means</li>
-          <li>Rules that must never break</li>
-          <li>Out of scope</li>
-          <li>How it will be checked</li>
-          <li>First milestone</li>
-          <li>Open questions</li>
-        </ol>
-      </div>
-      <div class="sheet sheet--cut" data-ui>
-        <p class="sheet__title">Acceptance sheet</p>
-        <p class="sheet__meta">Handed over at delivery. One row per "done" statement from the one-page definition.</p>
-        <div class="table-scroll">
-          <table class="data">
-            <thead><tr><th scope="col">#</th><th scope="col">Agreed statement</th><th scope="col">How it was checked</th><th scope="col">Result</th></tr></thead>
-            <tbody>
-              <tr><td>1</td><td class="muted">&nbsp;</td><td class="muted">&nbsp;</td><td>pass / fail / not checked</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <ol>
-          <li>"It compiles" and "it looked fine" are not evidence.</li>
-          <li>"Found nothing" and "proven correct" are different results and are written differently.</li>
-          <li>A row that was not checked says "not checked" and why.</li>
-          <li>No test was deleted, skipped or loosened to reach a pass.</li>
-        </ol>
-      </div>
-    </div>
+<header class="rv-head">
+  <div class="rv-wrap rv-head__bar">
+    <a class="rv-wordmark" href="../">Hao-Cheng Lo</a>
+    <nav class="rv-nav" aria-label="Pages">
+      <a href="./" aria-current="page">Review</a>
+      <a href="../enquiries/">Enquiries</a>
+      <a href="../graphics/">Graphics</a>
+    </nav>
   </div>
-</div>
+</header>
 
 <main id="main">
 
-<section class="section" aria-labelledby="hold-title">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 class="head" id="hold-title">What you hold at each step</h2>
+<section class="rv-hero" aria-labelledby="hero-title">
+  <div class="rv-wrap rv-hero__text">
+    <h1 id="hero-title" class="rv-hero__title"><span class="rv-hero__name">Pre-launch review</span><span class="rv-sr">: </span><span class="rv-hero__job">&ldquo;Launch the app we built with AI, without a security or money bug.&rdquo;</span></h1>
+    <div class="rv-hero__support">
+      <p>AI assistants get an app to "it works on my screen" fast. What they do not give you is someone who did not write the code checking it against a written definition of correct.</p>
+      <p>I read the code and the database setup, read-only, and report what stands between the app and real users: who can get in, who can see whose data, whether the money adds up, and what happens when something fails. Then I fix what you choose.</p>
+    </div>
+    <div class="rv-actions">
+      <a class="rv-btn" href="sample-report.html">Read a sample report</a>
+      <a class="rv-btn rv-btn--quiet" href="checklist.html">The full checklist</a>
+    </div>
+  </div>
+
+  <div class="rv-wrap">
+    <div class="rv-stage rv-stage--report">
+      <div class="rv-art" data-art="report" data-seed="1185" aria-hidden="true"></div>
+
+      <article class="rv-doc rv-report" id="report" aria-labelledby="report-title" data-ui>
+        <div class="rv-report__bar">
+          <p class="rv-report__barname" aria-hidden="true">Independent review</p>
+          <div class="rv-filter" role="group" aria-label="Show findings by severity" hidden>
+            <button type="button" data-sev="all" aria-pressed="true">All <span class="rv-filter__n">17</span></button>
+            <button type="button" data-sev="high" aria-pressed="false"><i class="rv-dot rv-dot--high" aria-hidden="true"></i>High <span class="rv-filter__n">1</span></button>
+            <button type="button" data-sev="medium" aria-pressed="false"><i class="rv-dot rv-dot--medium" aria-hidden="true"></i>Medium <span class="rv-filter__n">5</span></button>
+            <button type="button" data-sev="low" aria-pressed="false"><i class="rv-dot rv-dot--low" aria-hidden="true"></i>Low <span class="rv-filter__n">11</span></button>
+          </div>
+          <p class="rv-sr" id="filter-status" aria-live="polite"></p>
+        </div>
+
+        <header class="rv-report__head">
+          <p class="rv-report__src"><a href="sample-report.html">Sample report</a> <span>A real review report with the identifying details removed.</span></p>
+          <h2 id="report-title" class="rv-report__title">Independent review</h2>
+          <p class="rv-report__sub">A bookkeeping app for a small business</p>
+          <p class="rv-report__verdict"><strong>Verdict.</strong> The application code is in good shape. It is better than most apps of this size.</p>
+          <p class="rv-report__tally"><strong>Findings:</strong> 0 critical · <span class="rv-t rv-t--high">1 high</span> · <span class="rv-t rv-t--medium">5 medium</span> · <span class="rv-t rv-t--low">11 low</span>.</p>
+        </header>
+
+        <div class="rv-report__group" data-group="main">
+          <h3 class="rv-report__h">Findings</h3>
+          <ol class="rv-findings">
+            <li class="rv-f" data-sev="high" tabindex="0">
+              <p class="rv-f__tag"><span class="rv-f__num">1.</span> <span class="rv-sev rv-sev--high">High<span class="rv-sr">:</span></span></p>
+              <div class="rv-f__body">
+                <p class="rv-f__title"><mark>production data is not isolated from non-production work</mark></p>
+                <p class="rv-f__fix"><strong>Fix.</strong> Give production its own isolated environment. Run every test and tool against a separate one. Keep production admin credentials out of everyday use. Rehearse every schema change on staging first.</p>
+              </div>
+              <p class="rv-f__note"><span class="rv-note rv-note--read">Confirmed by reading</span> <span class="rv-note rv-note--live">Needs a live check</span></p>
+            </li>
+            <li class="rv-f" data-sev="medium" tabindex="0">
+              <p class="rv-f__tag"><span class="rv-f__num">2.</span> <span class="rv-sev rv-sev--medium">Medium<span class="rv-sr">:</span></span></p>
+              <div class="rv-f__body">
+                <p class="rv-f__title"><mark>no visible backup or restore plan</mark></p>
+                <p class="rv-f__fix"><strong>Fix.</strong> Turn on the plan's backups. Add a nightly export to storage the owner controls. Write a one-page restore runbook and try it once.</p>
+              </div>
+              <p class="rv-f__note"><span class="rv-note rv-note--live">Needs a live check</span></p>
+            </li>
+            <li class="rv-f" data-sev="medium" tabindex="0">
+              <p class="rv-f__tag"><span class="rv-f__num">3.</span> <span class="rv-sev rv-sev--medium">Medium<span class="rv-sr">:</span></span></p>
+              <div class="rv-f__body">
+                <p class="rv-f__title"><mark>sign-in hardening lives in settings that the code does not show</mark></p>
+                <p class="rv-f__fix"><strong>Fix.</strong> Require 12+ characters and turn on leaked-password checks. Turn on TOTP. Add a lockout or captcha.</p>
+              </div>
+              <p class="rv-f__note"><span class="rv-note rv-note--live">Needs a live check</span></p>
+            </li>
+            <li class="rv-f" data-sev="medium" tabindex="0">
+              <p class="rv-f__tag"><span class="rv-f__num">4.</span> <span class="rv-sev rv-sev--medium">Medium<span class="rv-sr">:</span></span></p>
+              <div class="rv-f__body">
+                <p class="rv-f__title"><mark>no automatic test gate before deploy</mark></p>
+                <p class="rv-f__fix"><strong>Fix.</strong> Add a CI job that runs type-check, lint and tests on every push. Deploy only commits that passed.</p>
+              </div>
+              <p class="rv-f__note"><span class="rv-note rv-note--read">Confirmed by reading</span> <span class="rv-note rv-note--live">Needs a live check</span></p>
+            </li>
+            <li class="rv-f" data-sev="medium" tabindex="0">
+              <p class="rv-f__tag"><span class="rv-f__num">5.</span> <span class="rv-sev rv-sev--medium">Medium<span class="rv-sr">:</span></span></p>
+              <div class="rv-f__body">
+                <p class="rv-f__title"><mark>the database rules are tested as text, never run</mark></p>
+                <p class="rv-f__fix"><strong>Fix.</strong> Add a test job that starts a throwaway local Postgres, applies every migration, and runs the access and function scenarios there.</p>
+              </div>
+              <p class="rv-f__note"><span class="rv-note rv-note--read">Confirmed by reading</span></p>
+            </li>
+            <li class="rv-f" data-sev="medium" tabindex="0">
+              <p class="rv-f__tag"><span class="rv-f__num">6.</span> <span class="rv-sev rv-sev--medium">Medium<span class="rv-sr">:</span></span></p>
+              <div class="rv-f__body">
+                <p class="rv-f__title"><mark>a new developer has no map</mark></p>
+                <p class="rv-f__fix"><strong>Fix.</strong> Write a one-page README: setup, environment variable names, environments, deploy, migrations, user admin.</p>
+              </div>
+              <p class="rv-f__note"><span class="rv-note rv-note--read">Confirmed by reading</span></p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="rv-report__group" data-group="low">
+          <h3 class="rv-report__h">Low findings (summarised)</h3>
+          <ol class="rv-findings rv-findings--low">
+            <li class="rv-f" data-sev="low" tabindex="0"><p class="rv-f__tag"><span class="rv-f__num">7.</span> <span class="rv-sev rv-sev--low">Low<span class="rv-sr">:</span></span></p><div class="rv-f__body"><p class="rv-f__title"><mark>Two member lists.</mark></p></div><p class="rv-f__note"><span class="rv-note rv-note--read">Confirmed by reading</span></p></li>
+            <li class="rv-f" data-sev="low" tabindex="0"><p class="rv-f__tag"><span class="rv-f__num">8.</span> <span class="rv-sev rv-sev--low">Low<span class="rv-sr">:</span></span></p><div class="rv-f__body"><p class="rv-f__title"><mark>Deleting a customer can remove its issued statements.</mark></p></div><p class="rv-f__note"><span class="rv-note rv-note--read">Confirmed by reading</span></p></li>
+            <li class="rv-f" data-sev="low" tabindex="0"><p class="rv-f__tag"><span class="rv-f__num">9.</span> <span class="rv-sev rv-sev--low">Low<span class="rv-sr">:</span></span></p><div class="rv-f__body"><p class="rv-f__title"><mark>Last save wins.</mark></p></div><p class="rv-f__note"><span class="rv-note rv-note--read">Confirmed by reading</span></p></li>
+            <li class="rv-f" data-sev="low" tabindex="0"><p class="rv-f__tag"><span class="rv-f__num">10.</span> <span class="rv-sev rv-sev--low">Low<span class="rv-sr">:</span></span></p><div class="rv-f__body"><p class="rv-f__title"><mark>No cap on a unit price.</mark></p></div><p class="rv-f__note"><span class="rv-note rv-note--read">Confirmed by reading</span></p></li>
+            <li class="rv-f" data-sev="low" tabindex="0"><p class="rv-f__tag"><span class="rv-f__num">11.</span> <span class="rv-sev rv-sev--low">Low<span class="rv-sr">:</span></span></p><div class="rv-f__body"><p class="rv-f__title"><mark>Spreadsheet import.</mark></p></div><p class="rv-f__note"><span class="rv-note rv-note--live">Needs a live check</span></p></li>
+            <li class="rv-f" data-sev="low" tabindex="0"><p class="rv-f__tag"><span class="rv-f__num">12.</span> <span class="rv-sev rv-sev--low">Low<span class="rv-sr">:</span></span></p><div class="rv-f__body"><p class="rv-f__title"><mark>No browser security headers.</mark></p></div><p class="rv-f__note"><span class="rv-note rv-note--live">Needs a live check</span></p></li>
+            <li class="rv-f" data-sev="low" tabindex="0"><p class="rv-f__tag"><span class="rv-f__num">13.</span> <span class="rv-sev rv-sev--low">Low<span class="rv-sr">:</span></span></p><div class="rv-f__body"><p class="rv-f__title"><mark>No error reporting.</mark></p></div><p class="rv-f__note"><span class="rv-note rv-note--read">Confirmed by reading</span></p></li>
+            <li class="rv-f" data-sev="low" tabindex="0"><p class="rv-f__tag"><span class="rv-f__num">14.</span> <span class="rv-sev rv-sev--low">Low<span class="rv-sr">:</span></span></p><div class="rv-f__body"><p class="rv-f__title"><mark>A misleading migration header.</mark></p></div><p class="rv-f__note"><span class="rv-note rv-note--read">Confirmed by reading</span></p></li>
+            <li class="rv-f" data-sev="low" tabindex="0"><p class="rv-f__tag"><span class="rv-f__num">15.</span> <span class="rv-sev rv-sev--low">Low<span class="rv-sr">:</span></span></p><div class="rv-f__body"><p class="rv-f__title"><mark>Two parallel price tables.</mark></p></div><p class="rv-f__note"><span class="rv-note rv-note--read">Confirmed by reading</span></p></li>
+            <li class="rv-f" data-sev="low" tabindex="0"><p class="rv-f__tag"><span class="rv-f__num">16.</span> <span class="rv-sev rv-sev--low">Low<span class="rv-sr">:</span></span></p><div class="rv-f__body"><p class="rv-f__title"><mark>A few very large screen files.</mark></p></div><p class="rv-f__note"><span class="rv-note rv-note--read">Confirmed by reading</span></p></li>
+            <li class="rv-f" data-sev="low" tabindex="0"><p class="rv-f__tag"><span class="rv-f__num">17.</span> <span class="rv-sev rv-sev--low">Low<span class="rv-sr">:</span></span></p><div class="rv-f__body"><p class="rv-f__title"><mark>Other projects' identifiers in the code.</mark></p></div><p class="rv-f__note"><span class="rv-note rv-note--read">Confirmed by reading</span></p></li>
+          </ol>
+        </div>
+
+        <footer class="rv-report__foot">
+          <h3 class="rv-report__h"><span class="rv-note rv-note--none">Not checked</span></h3>
+          <p>Production dashboard settings (auth, backups, environment variables, build command). Runtime behaviour. Known vulnerabilities in dependencies. Each live check named above is still open.</p>
+          <p><a class="rv-link" href="sample-report.html">Sample report</a></p>
+        </footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="rv-sec" aria-labelledby="hold-title">
+  <div class="rv-wrap rv-split">
+    <div class="rv-split__label">
+      <h2 class="rv-h2" id="hold-title">What you hold at each step</h2>
       <p>Each step ends with a document you keep, so you always know what you have and what is still open.</p>
     </div>
-    <div class="rows">
-      <div class="row" data-reveal>
-        <h3 class="title">Before any quote</h3>
-        <div><p>One page: the job in your words, what "done" means, what is out of scope, and how it will be checked. It is agreed in writing before a price is given.</p></div>
-        <a class="row__paper" href="one-page-definition.html">One-page definition</a>
-      </div>
-      <div class="row" data-reveal>
-        <h3 class="title">Review</h3>
-        <div><p>A report ranked by risk. Each finding says where it is, why it matters, the fix, and whether I confirmed it by reading or it needs a live test.</p></div>
-        <a class="row__paper" href="sample-report.html">Sample report</a>
-      </div>
-      <div class="row" data-reveal>
-        <h3 class="title">Fixes, if you order them</h3>
-        <div><p>Pull requests, each with a test that fails before the fix and passes after it.</p></div>
-      </div>
-      <div class="row" data-reveal>
-        <h3 class="title">Delivery</h3>
-        <div><p>An acceptance sheet with the evidence for each agreed point, and a handover note of what was not verified and the check that would settle it.</p></div>
-        <a class="row__paper" href="acceptance-sheet.html">Acceptance sheet</a>
-      </div>
+    <div class="rv-split__body">
+      <ol class="rv-steps">
+        <li class="rv-step">
+          <h3 class="rv-step__title">Before any quote</h3>
+          <p>One page: the job in your words, what "done" means, what is out of scope, and how it will be checked. It is agreed in writing before a price is given.</p>
+          <a class="rv-step__paper" href="one-page-definition.html">One-page definition</a>
+        </li>
+        <li class="rv-step">
+          <h3 class="rv-step__title">Review</h3>
+          <p>A report ranked by risk. Each finding says where it is, why it matters, the fix, and whether I confirmed it by reading or it needs a live test.</p>
+          <a class="rv-step__paper" href="sample-report.html">Sample report</a>
+        </li>
+        <li class="rv-step">
+          <h3 class="rv-step__title">Fixes, if you order them</h3>
+          <p>Pull requests, each with a test that fails before the fix and passes after it.</p>
+        </li>
+        <li class="rv-step">
+          <h3 class="rv-step__title">Delivery</h3>
+          <p>An acceptance sheet with the evidence for each agreed point, and a handover note of what was not verified and the check that would settle it.</p>
+          <a class="rv-step__paper" href="acceptance-sheet.html">Acceptance sheet</a>
+        </li>
+      </ol>
+      <p class="rv-aside">The first job is fixed scope at a fixed price. Typical stack: Next.js, Supabase or Postgres, Stripe and other payment or accounting services, hosted on Vercel, AWS or GCP.</p>
     </div>
-    <p class="small muted" style="margin-top:1.5rem">The first job is fixed scope at a fixed price. Typical stack: Next.js, Supabase or Postgres, Stripe and other payment or accounting services, hosted on Vercel, AWS or GCP.</p>
   </div>
 </section>
 
-<section class="section on-bone" aria-labelledby="checked-title">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 class="head" id="checked-title">What gets checked</h2>
+<section class="rv-sec" aria-labelledby="checked-title">
+  <div class="rv-wrap rv-split">
+    <div class="rv-split__label">
+      <h2 class="rv-h2" id="checked-title">What gets checked</h2>
       <p>Every item is reported as confirmed by reading, needs a live check, or not checked. Every finding gets a severity, a location, why it matters and a fix.</p>
+      <p class="rv-split__action"><a class="rv-btn" href="checklist.html">Read the full checklist</a></p>
     </div>
-    <div class="groups">
-      <div class="group" data-reveal>
-        <h3 class="title">Who can get in</h3>
-        <ul>
-          <li>Every page, server action and route handler checks the session before doing anything.</li>
-          <li>Sign-in rules are enforced in the database as well as on the sign-in screen.</li>
-          <li>Password length, leaked-password check, two-step login, rate limit or lockout.</li>
-          <li>Test-only and admin-only pages cannot be reached in production.</li>
-        </ul>
-      </div>
-      <div class="group" data-reveal style="--i:1">
-        <h3 class="title">Who can see whose data</h3>
-        <ul>
-          <li>Row-level security is on for every table, and every policy tests membership, not just "signed in".</li>
-          <li>The admin key is never used in code a browser request can reach.</li>
-          <li>Storage buckets and file URLs follow the same rules as the tables.</li>
-          <li>One customer cannot read or change another customer's rows: tried, not assumed.</li>
-        </ul>
-      </div>
-      <div class="group" data-reveal style="--i:2">
-        <h3 class="title">Money and numbers</h3>
-        <ul>
-          <li>Amounts are stored in whole minor units, never floating point.</li>
-          <li>A missing price or rate blocks the operation; it is never treated as zero.</li>
-          <li>A retry, double tap or webhook replay cannot create a second payment, invoice or credit.</li>
-          <li>Issued documents and payments are added, never edited.</li>
-        </ul>
-      </div>
-      <div class="group" data-reveal>
-        <h3 class="title">Outside services</h3>
-        <ul>
-          <li>Webhooks verify signatures and are safe to receive twice.</li>
-          <li>A timeout from a payment or accounting service does not lead to a duplicate on retry.</li>
-          <li>Secrets are not in the client bundle, the repository or its history.</li>
-        </ul>
-      </div>
-      <div class="group" data-reveal style="--i:1">
-        <h3 class="title">When things fail</h3>
-        <ul>
-          <li>Production data is isolated from preview, local and test activity.</li>
-          <li>Backups exist, and a restore has been tried once.</li>
-          <li>Schema changes are additive or rehearsed.</li>
-          <li>Errors reach the owner, not only the user.</li>
-        </ul>
-      </div>
-      <div class="group" data-reveal style="--i:2">
-        <h3 class="title">Whether it stays correct</h3>
-        <ul>
-          <li>Tests run automatically before deploy, and deploy only ships what passed.</li>
-          <li>Database rules and functions are exercised against a real database, not only read as text.</li>
-          <li>A new developer can set up, deploy and migrate from the README.</li>
-        </ul>
+    <div class="rv-split__body">
+      <div class="rv-rows">
+        <div class="rv-row">
+          <h3 class="rv-row__title">Who can get in</h3>
+          <ul>
+            <li>Every page, server action and route handler checks the session before doing anything.</li>
+            <li>Sign-in rules are enforced in the database as well as on the sign-in screen.</li>
+            <li>Password length, leaked-password check, two-step login, rate limit or lockout.</li>
+            <li>Test-only and admin-only pages cannot be reached in production.</li>
+          </ul>
+        </div>
+        <div class="rv-row">
+          <h3 class="rv-row__title">Who can see whose data</h3>
+          <ul>
+            <li>Row-level security is on for every table, and every policy tests membership, not just "signed in".</li>
+            <li>The admin key is never used in code a browser request can reach.</li>
+            <li>Storage buckets and file URLs follow the same rules as the tables.</li>
+            <li>One customer cannot read or change another customer's rows: tried, not assumed.</li>
+          </ul>
+        </div>
+        <div class="rv-row">
+          <h3 class="rv-row__title">Money and numbers</h3>
+          <ul>
+            <li>Amounts are stored in whole minor units, never floating point.</li>
+            <li>A missing price or rate blocks the operation; it is never treated as zero.</li>
+            <li>A retry, double tap or webhook replay cannot create a second payment, invoice or credit.</li>
+            <li>Issued documents and payments are added, never edited.</li>
+          </ul>
+        </div>
+        <div class="rv-row">
+          <h3 class="rv-row__title">Outside services</h3>
+          <ul>
+            <li>Webhooks verify signatures and are safe to receive twice.</li>
+            <li>A timeout from a payment or accounting service does not lead to a duplicate on retry.</li>
+            <li>Secrets are not in the client bundle, the repository or its history.</li>
+          </ul>
+        </div>
+        <div class="rv-row">
+          <h3 class="rv-row__title">When things fail</h3>
+          <ul>
+            <li>Production data is isolated from preview, local and test activity.</li>
+            <li>Backups exist, and a restore has been tried once.</li>
+            <li>Schema changes are additive or rehearsed.</li>
+            <li>Errors reach the owner, not only the user.</li>
+          </ul>
+        </div>
+        <div class="rv-row">
+          <h3 class="rv-row__title">Whether it stays correct</h3>
+          <ul>
+            <li>Tests run automatically before deploy, and deploy only ships what passed.</li>
+            <li>Database rules and functions are exercised against a real database, not only read as text.</li>
+            <li>A new developer can set up, deploy and migrate from the README.</li>
+          </ul>
+        </div>
       </div>
     </div>
-    <p style="margin-top:clamp(2.5rem,5vw,4rem)"><a class="button" href="checklist.html">Read the full checklist</a></p>
   </div>
 </section>
 
-<section class="section on-ink" aria-labelledby="labels-title">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 class="head" id="labels-title">Found nothing is not proven correct</h2>
+<section class="rv-sec rv-sec--field" aria-labelledby="labels-title">
+  <div class="rv-wrap">
+    <div class="rv-labels__head">
+      <h2 class="rv-h2" id="labels-title">Found nothing is not proven correct</h2>
       <p>The report keeps the two apart. Every line says how it is known, so you can see what is settled and what still needs a test.</p>
     </div>
-    <div class="labels__list">
-      <div class="label-card label-card--ink" data-reveal>
-        <h3 class="title">Confirmed by reading</h3>
+    <div class="rv-labels">
+      <div class="rv-label">
+        <h3 class="rv-label__title"><span class="rv-note rv-note--read">Confirmed by reading</span></h3>
         <p>The code path is unambiguous.</p>
-        <p class="example muted">From the sample report: no CI config, no git hooks, and the deploy script runs no tests.</p>
+        <p class="rv-label__eg">From the sample report: no CI config, no git hooks, and the deploy script runs no tests.</p>
       </div>
-      <div class="label-card label-card--ultra" data-reveal style="--i:1">
-        <h3 class="title">Needs a live check</h3>
+      <div class="rv-label">
+        <h3 class="rv-label__title"><span class="rv-note rv-note--live">Needs a live check</span></h3>
         <p>The code points there, but a named live test must settle it.</p>
-        <p class="example muted">From the sample report: the repository's local auth config allows 6-character passwords; the production settings need a live check.</p>
+        <p class="rv-label__eg">From the sample report: the repository's local auth config allows 6-character passwords; the production settings need a live check.</p>
       </div>
-      <div class="label-card label-card--verm" data-reveal style="--i:2">
-        <h3 class="title">Not checked</h3>
+      <div class="rv-label">
+        <h3 class="rv-label__title"><span class="rv-note rv-note--none">Not checked</span></h3>
         <p>Said in so many words, with the live test that would settle it.</p>
-        <p class="example muted">From the sample report: production dashboard settings, runtime behaviour, known vulnerabilities in dependencies.</p>
+        <p class="rv-label__eg">From the sample report: production dashboard settings, runtime behaviour, known vulnerabilities in dependencies.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section on-bone" aria-labelledby="papers-title">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 class="head" id="papers-title">The papers, blank</h2>
+<section class="rv-sec" aria-labelledby="papers-title">
+  <div class="rv-wrap rv-papers">
+    <div class="rv-papers__text">
+      <h2 class="rv-h2" id="papers-title">The papers, blank</h2>
       <p>The same three documents every job uses. Read them here or download them as Markdown.</p>
+      <div class="rv-paperlist">
+        <article class="rv-paper">
+          <h3 class="rv-paper__title"><a href="one-page-definition.html">One-page definition</a></h3>
+          <p class="rv-paper__when">Sent before any quote.</p>
+          <ol>
+            <li>The job, in your words</li>
+            <li>What "done" means</li>
+            <li>Rules that must never break</li>
+            <li>Out of scope</li>
+            <li>How it will be checked</li>
+            <li>First milestone</li>
+            <li>Open questions</li>
+          </ol>
+          <p class="rv-paper__links"><a href="one-page-definition.html">Read</a><a href="templates/one-page-definition.md" download>Download .md</a></p>
+        </article>
+        <article class="rv-paper">
+          <h3 class="rv-paper__title"><a href="acceptance-sheet.html">Acceptance sheet</a></h3>
+          <p class="rv-paper__when">Handed over at delivery.</p>
+          <ul>
+            <li>One row per agreed statement</li>
+            <li>How it was checked, on whose data</li>
+            <li>Evidence: test name, screenshot or log line</li>
+            <li>Pass, fail or not checked</li>
+          </ul>
+          <p class="rv-paper__links"><a href="acceptance-sheet.html">Read</a><a href="templates/acceptance-sheet.md" download>Download .md</a></p>
+        </article>
+        <article class="rv-paper">
+          <h3 class="rv-paper__title"><a href="handover-note.html">Handover note</a></h3>
+          <p class="rv-paper__when">Handed over at delivery.</p>
+          <ul>
+            <li>What you have now</li>
+            <li>What was verified, and on what</li>
+            <li>What was not verified</li>
+            <li>Decisions made along the way</li>
+            <li>Known limits and risks</li>
+            <li>If something goes wrong</li>
+          </ul>
+          <p class="rv-paper__links"><a href="handover-note.html">Read</a><a href="templates/handover-note.md" download>Download .md</a></p>
+        </article>
+      </div>
     </div>
-    <div class="papers">
-      <article class="paper" data-reveal>
-        <h3 class="title"><a href="one-page-definition.html">One-page definition</a></h3>
-        <p class="small muted">Sent before any quote.</p>
-        <ol class="small">
-          <li>The job, in your words</li>
-          <li>What "done" means</li>
-          <li>Rules that must never break</li>
-          <li>Out of scope</li>
-          <li>How it will be checked</li>
-          <li>First milestone</li>
-          <li>Open questions</li>
-        </ol>
-        <p class="paper__links small"><a href="one-page-definition.html">Read</a><a href="templates/one-page-definition.md" download>Download .md</a></p>
-      </article>
-      <article class="paper" data-reveal style="--i:1">
-        <h3 class="title"><a href="acceptance-sheet.html">Acceptance sheet</a></h3>
-        <p class="small muted">Handed over at delivery.</p>
-        <ul class="small">
-          <li>One row per agreed statement</li>
-          <li>How it was checked, on whose data</li>
-          <li>Evidence: test name, screenshot or log line</li>
-          <li>Pass, fail or not checked</li>
-        </ul>
-        <p class="paper__links small"><a href="acceptance-sheet.html">Read</a><a href="templates/acceptance-sheet.md" download>Download .md</a></p>
-      </article>
-      <article class="paper" data-reveal style="--i:2">
-        <h3 class="title"><a href="handover-note.html">Handover note</a></h3>
-        <p class="small muted">Handed over at delivery.</p>
-        <ul class="small">
-          <li>What you have now</li>
-          <li>What was verified, and on what</li>
-          <li>What was not verified</li>
-          <li>Decisions made along the way</li>
-          <li>Known limits and risks</li>
-          <li>If something goes wrong</li>
-        </ul>
-        <p class="paper__links small"><a href="handover-note.html">Read</a><a href="templates/handover-note.md" download>Download .md</a></p>
-      </article>
+
+    <div class="rv-stage rv-stage--sheets">
+      <div class="rv-art" data-art="sheets" data-seed="2154" aria-hidden="true"></div>
+      <div class="rv-doc rv-sheets" data-ui>
+        <div class="rv-sheet">
+          <p class="rv-sheet__title">One-page definition</p>
+          <p class="rv-sheet__meta">Sent before any quote, agreed in writing before a price is given.</p>
+          <ol class="rv-sheet__cols">
+            <li>The job, in your words</li>
+            <li>What "done" means</li>
+            <li>Rules that must never break</li>
+            <li>Out of scope</li>
+            <li>How it will be checked</li>
+            <li>First milestone</li>
+            <li>Open questions</li>
+          </ol>
+        </div>
+        <div class="rv-sheet">
+          <p class="rv-sheet__title">Acceptance sheet</p>
+          <p class="rv-sheet__meta">Handed over at delivery. One row per "done" statement from the one-page definition.</p>
+          <div class="rv-table" tabindex="0" role="region" aria-label="Acceptance sheet table, scrolls sideways on narrow screens">
+            <table>
+              <thead><tr><th scope="col">#</th><th scope="col">Agreed statement</th><th scope="col">How it was checked</th><th scope="col">Result</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td class="rv-blank">&nbsp;</td><td class="rv-blank">&nbsp;</td><td>pass / fail / not checked</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ol class="rv-sheet__rules">
+            <li>"It compiles" and "it looked fine" are not evidence.</li>
+            <li>"Found nothing" and "proven correct" are different results and are written differently.</li>
+            <li>A row that was not checked says "not checked" and why.</li>
+            <li>No test was deleted, skipped or loosened to reach a pass.</li>
+          </ol>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="next-title">
-  <div class="wrap">
-    <div class="coupon" data-reveal>
-      <div class="coupon__left">
-        <h2 class="head" id="next-title">Send me the job.</h2>
-        <p>In your own words. You get the one-page definition back before any price.</p>
-      </div>
-      <div class="coupon__right">
-        <ul>
-          <li><a class="text-link" href="sample-report.html">Sample report</a></li>
-          <li><a class="text-link" href="checklist.html">Full checklist</a></li>
-          <li><a class="text-link" href="https://github.com/ryvn-dev">GitHub profile</a></li>
-        </ul>
-      </div>
+<section class="rv-sec rv-sec--close" aria-labelledby="next-title">
+  <div class="rv-wrap rv-next">
+    <div class="rv-next__left">
+      <h2 class="rv-next__title" id="next-title">Send me the job.</h2>
+      <p>In your own words. You get the one-page definition back before any price.</p>
+    </div>
+    <div class="rv-next__right">
+      <ul class="rv-next__links">
+        <li><a href="mailto:ryvn@rsrvlabs.com">ryvn@rsrvlabs.com</a></li>
+        <li><a href="sample-report.html">Sample report</a></li>
+        <li><a href="checklist.html">Full checklist</a></li>
+        <li><a href="https://github.com/ryvn-dev">GitHub profile</a></li>
+      </ul>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer class="foot on-ink">
-  <div class="wrap foot__grid">
-    <p class="foot__q">What do you need done?</p>
-    <nav class="foot__jobs" aria-label="Jobs">
-      <a href="./" style="--k:var(--ultra)"><span>Launch the app we built with AI, without a security or money bug</span></a>
-      <a href="../enquiries/" style="--k:var(--verm)"><span>Turn incoming enquiries into checked records, with a person approving</span></a>
-      <a href="../graphics/" style="--k:var(--yellow)"><span>Real-time 3D and shaders for product pages</span></a>
+<footer class="rv-foot">
+  <div class="rv-wrap rv-foot__grid">
+    <p class="rv-foot__q">What do you need done?</p>
+    <nav class="rv-foot__jobs" aria-label="Jobs">
+      <a href="./" aria-current="page"><span>Launch the app we built with AI, without a security or money bug</span></a>
+      <a href="../enquiries/"><span>Turn incoming enquiries into checked records, with a person approving</span></a>
+      <a href="../graphics/"><span>Real-time 3D and shaders for product pages</span></a>
     </nav>
-    <div class="foot__meta">
+    <div class="rv-foot__meta">
       <span>Static pages. No trackers, no cookies, nothing loaded from other sites.</span>
       <span>Type: Instrument Sans, SIL Open Font License.</span>
       <a href="https://github.com/ryvn-dev">GitHub</a>
@@ -281,6 +395,6 @@
   </div>
 </footer>
 
-<script src="../js/site.js" defer></script>
+<script src="../js/review.js" defer></script>
 </body>
 </html>

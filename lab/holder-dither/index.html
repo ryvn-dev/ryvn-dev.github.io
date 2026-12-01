@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hölder dither, a paper demo · Hao-Cheng Lo</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="An interactive WebGL2 implementation of Hölder dither (arXiv 2611.39169): a picture drawn with lines and dots from sets of parallel lines combined by a power mean.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06080b">
+<link rel="preload" href="../../assets/fonts/InstrumentSans-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/lab.css">
+<script>
+  (function (d) {
+    d.classList.add('js');
+    if ('WebGL2RenderingContext' in window) d.classList.add('lab-live');
+  })(document.documentElement);
+</script>
+<script src="../../js/holder-dither.js" defer></script>
+</head>
+<body class="lab">
+<a class="lab-skip" href="#controls">Skip to the controls</a>
+
+<header class="lab-head">
+  <a class="lab-wordmark" href="../../">Hao-Cheng Lo</a>
+  <nav class="lab-nav" aria-label="Pages">
+    <a href="../../review/">Review</a>
+    <a href="../../enquiries/">Enquiries</a>
+    <a href="../../graphics/">Graphics</a>
+  </nav>
+</header>
+
+<main class="lab-main" id="main">
+
+<canvas class="lab-canvas" data-canvas role="img" aria-label="The selected still, dithered with the settings in the panel"></canvas>
+
+<div class="lab-stage" data-stage>
+  <picture class="lab-still" data-still>
+    <source type="image/webp" srcset="../../assets/space/01-plain.webp" data-still-source>
+    <img src="../../assets/space/01-plain.jpg" width="1672" height="941" alt="An astronaut walks across a cracked ice plain towards a low sun; a ringed planet fills the upper right of the sky." data-still-img>
+  </picture>
+  <span class="lab-corner lab-corner--tl" aria-hidden="true"></span><span class="lab-corner lab-corner--tr" aria-hidden="true"></span><span class="lab-corner lab-corner--bl" aria-hidden="true"></span><span class="lab-corner lab-corner--br" aria-hidden="true"></span>
+  <div class="lab-split" data-split hidden>
+    <span class="lab-split__tag lab-split__tag--l" aria-hidden="true">Original</span>
+    <span class="lab-split__tag lab-split__tag--r" aria-hidden="true">Hölder</span>
+    <span class="lab-split__grip" data-split-grip role="slider" tabindex="0" aria-label="Split between the original still and the dithered picture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Original on the left half"></span>
+  </div>
+  <p class="lab-hud" data-hud aria-hidden="true"><span class="lab-hud__lens" data-hud-lens>Hover the picture: <i>p</i> changes under the pointer</span><span data-hud-p>p 2</span></p>
+  <button class="lab-show" type="button" data-show hidden>Show controls</button>
+</div>
+
+<section class="lab-panel" id="controls" data-panel aria-labelledby="lab-title">
+  <div class="lab-panel__top">
+    <p class="lab-kicker"><span class="lab-kicker__no">(01)</span>Paper demo</p>
+    <button class="lab-hide" type="button" data-hide>Hide panel</button>
+  </div>
+  <h1 class="lab-title" id="lab-title">Hölder dither</h1>
+  <p class="lab-lead">Each pixel is compared with a pattern made from a few sets of evenly spaced parallel lines: the distance to the nearest line of each set, combined by a power mean with exponent <i class="lab-var">p</i>. A large <i class="lab-var">p</i> acts like a maximum and draws crossing lines; a small or negative <i class="lab-var">p</i> acts like a minimum and leaves separate dots. Raising <i class="lab-var">p</i> only ever adds ink.</p>
+  <p class="lab-fallback" data-fallback>WebGL2 is not available here, so this is the original still, without the dither.</p>
+
+  <form class="lab-controls" data-controls aria-label="Dither settings" onsubmit="return false">
+    <div class="lab-field lab-field--p">
+      <div class="lab-field__row lab-field__row--p">
+        <label class="lab-label" for="lab-p">Exponent <span class="lab-var">p</span></label>
+        <button class="lab-chip" type="button" data-sweep aria-pressed="false"><span class="lab-chip__icon" aria-hidden="true"></span>Sweep</button>
+        <output class="lab-out" for="lab-p" data-out-p>2 · quadratic mean</output>
+      </div>
+      <input class="lab-range lab-range--p" id="lab-p" type="range" min="-100" max="100" step="1" value="30" data-p>
+      <div class="lab-ticks" aria-hidden="true">
+        <span style="--s:-100">min</span><span style="--s:-50">−4</span><span style="--s:-20">−1</span><span style="--s:0">0</span><span style="--s:20">1</span><span style="--s:50">4</span><span style="--s:100">max</span>
+      </div>
+    </div>
+
+    <div class="lab-grid">
+      <fieldset class="lab-field">
+        <legend class="lab-label">Directions</legend>
+        <div class="lab-seg">
+          <label><input type="radio" name="n" value="2" checked><span>2</span></label>
+          <label><input type="radio" name="n" value="3"><span>3</span></label>
+          <label><input type="radio" name="n" value="4"><span>4</span></label>
+          <label><input type="radio" name="n" value="5"><span>5</span></label>
+          <label><input type="radio" name="n" value="6"><span>6</span></label>
+        </div>
+      </fieldset>
+      <div class="lab-field">
+        <div class="lab-field__row">
+          <label class="lab-label" for="lab-a">Threshold <span class="lab-var">A</span></label>
+          <output class="lab-out" for="lab-a" data-out-a>2.00</output>
+        </div>
+        <input class="lab-range" id="lab-a" type="range" min="0.5" max="3" step="0.05" value="2" data-a>
+      </div>
+      <div class="lab-field">
+        <div class="lab-field__row">
+          <label class="lab-label" for="lab-t">Spacing</label>
+          <output class="lab-out" for="lab-t" data-out-t>10 px</output>
+        </div>
+        <input class="lab-range" id="lab-t" type="range" min="4" max="32" step="1" value="10" data-t>
+      </div>
+      <div class="lab-field">
+        <div class="lab-field__row">
+          <label class="lab-label" for="lab-rot">Rotation</label>
+          <output class="lab-out" for="lab-rot" data-out-rot>30°</output>
+        </div>
+        <input class="lab-range" id="lab-rot" type="range" min="0" max="179" step="1" value="30" data-rot>
+      </div>
+      <label class="lab-switch"><input type="checkbox" role="switch" data-follow><span class="lab-switch__ui" aria-hidden="true"></span><span class="lab-label">Follow image</span></label>
+      <label class="lab-switch"><input type="checkbox" role="switch" data-compare><span class="lab-switch__ui" aria-hidden="true"></span><span class="lab-label">Compare</span></label>
+    </div>
+
+    <fieldset class="lab-field">
+      <legend class="lab-label">Picture</legend>
+      <div class="lab-thumbs">
+        <label><input type="radio" name="still" value="0" checked><img src="../../assets/lab/thumb-01-plain.jpg" width="96" height="54" alt="Ice plain"></label>
+        <label><input type="radio" name="still" value="1"><img src="../../assets/lab/thumb-02-ripple.jpg" width="96" height="54" alt="Ripple"></label>
+        <label><input type="radio" name="still" value="2"><img src="../../assets/lab/thumb-03-visor.jpg" width="96" height="54" alt="Visor"></label>
+        <label><input type="radio" name="still" value="3"><img src="../../assets/lab/thumb-05-limb.jpg" width="96" height="54" alt="Orbit"></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="lab-field">
+      <legend class="lab-label">Ink on paper</legend>
+      <div class="lab-seg lab-seg--swatch">
+        <label><input type="radio" name="palette" value="0" checked><span><i style="--a:#fffde0;--b:#06080b"></i>Night<span class="lab-sr">, cream on near-black</span></span></label>
+        <label><input type="radio" name="palette" value="1"><span><i style="--a:#15130f;--b:#ede4d0"></i>Paper<span class="lab-sr">, black on warm paper</span></span></label>
+        <label><input type="radio" name="palette" value="2"><span><i style="--a:#1b3fd1;--b:#f2efe6"></i>Blue<span class="lab-sr">, ultramarine on paper</span></span></label>
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="lab-credit">
+    <p class="lab-cite">Implementation of the method in <a href="https://arxiv.org/abs/2611.39169"><cite>Hölder Dither: Free-Form Artistic Dithering Using Generalized Means</cite></a> by Ergun Akleman (arXiv 2611.39169). The code on this page is written from the paper's formulas; the pictures are AI-generated stills from this site.</p>
+    <p class="lab-links"><a href="../../shaders/holder-dither.frag">View shader source</a><a href="../../js/holder-dither.js">Script</a></p>
+  </div>
+</section>
+
+</main>
+
+</body>
+</html>

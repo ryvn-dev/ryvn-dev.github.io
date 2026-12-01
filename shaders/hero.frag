@@ -1,6 +1,6 @@
 #version 300 es
 // ---------------------------------------------------------------------------
-//  hero.frag: the live picture at the top of this page.
+//  hero.frag: the glass picture, shown as a still frame on the graphics page.
 //
 //  A block of flint glass stands in a gallery, in front of a wall painting.
 //  No meshes, no textures, no libraries: one fragment shader, per pixel.
@@ -26,8 +26,8 @@
 //    found on the tangent plane of the traced one (first order)
 //    Beer-Lambert absorption along the path inside
 //  Room ............................................................ light()
-//    a distant key light that follows the pointer (eased in hero.js), so
-//    the wall behind the text stays evenly lit
+//    a distant key light that follows the pointer and the page scroll
+//    (both eased in hero.js), shaped into a soft spot: the room falls to dark
 //    shadow of the glass: soft penumbra from the SDF; light through the
 //    flat body is thinned and absorbed, with a dark rim; light through the
 //    round shoulder is focused by a thin-lens model per colour channel.
@@ -46,6 +46,7 @@ uniform vec2  u_center;  // px where the composition is centred (layout aware)
 uniform float u_fit;     // px per unit of image plane at the focal distance
 uniform int   u_spp;     // 1: one sample, three on glass edges; 2: two on glass, four on its edges; 4: four
 uniform int   u_debug;   // 1 = heat map of SDF evaluations instead of colour
+uniform float u_scroll;  // 0 at the top of the page, 1 once the hero has scrolled away (eased)
 
 out vec4 fragColor;
 
@@ -86,10 +87,11 @@ const float F0    = 0.045;     // normal-incidence reflectance of n ~ 1.53
 
 // ---- light
 const vec3  KEY_COL = vec3(1.00, 0.95, 0.88);
-const float KEY_I   = 1.30;
-const vec3  SKY     = vec3(0.82, 0.85, 0.90) * 0.72;
-const vec3  GROUND  = vec3(0.90, 0.86, 0.80) * 0.50;
-const vec3  WASH    = vec3(1.00, 0.97, 0.92) * 0.12;
+const float KEY_I   = 2.60;
+const vec3  SKY     = vec3(0.82, 0.85, 0.90) * 0.060;
+const vec3  GROUND  = vec3(0.90, 0.86, 0.80) * 0.040;
+const vec3  WASH    = vec3(1.00, 0.97, 0.92) * 0.10;
+const vec3  SPOT_AT = vec3(0.40, 1.00, -0.75);   const float SPOT_R = 1.75;   // the key's beam: axis point, radius
 const float SHADOW_K = 14.0;
 
 // per-frame state, set once in main()
@@ -98,7 +100,7 @@ vec3  gKeyDir;                 // towards the key light (distant)
 float gPix;                    // radians per drawing-buffer pixel
 float gN[NWL];                 // index per wavelength
 vec3  gW[NWL];                 // RGB weight per wavelength, sums to 1 per channel
-vec3  cWall, cFloor, cBlue, cRed, cBlack, cOchre;
+vec3  cWall, cFloor, cBlue, cRed, cLine, cOchre;
 int   gEvals;
 bool  gEdge;
 
@@ -193,7 +195,7 @@ vec3 paint(vec2 w, float fw) {
     vec3 c = cWall;
     c = mix(c, cBlue,  cover(sdBox2(w - vec2(0.525, 1.125), vec2(0.775, 1.125)), fw));        // field
     c = mix(c, cRed,   cover(max(length(w - vec2(0.43, 0.0)) - 0.60, -w.y), fw));              // half disc on the floor line
-    c = mix(c, cBlack, cover(sdBox2(w - vec2(-0.58, 1.125), vec2(0.011, 1.125)), fw));        // a line, full height
+    c = mix(c, cLine, cover(sdBox2(w - vec2(-0.58, 1.125), vec2(0.011, 1.125)), fw));        // a line, full height
     c = mix(c, cOchre, cover(sdBox2(w - vec2(-0.11, 2.07), vec2(0.06)), fw));                 // small accent
     // roller texture in the paint, faded out before it could alias
     float n = vnoise(w * 26.0) - 0.5;
@@ -202,16 +204,16 @@ vec3 paint(vec2 w, float fw) {
 
 vec3 floorAlbedo(vec3 p) { return cFloor * (1.0 + 0.05 * (vnoise(p.xz * 2.2) - 0.5)); }
 
-// the rest of the gallery, behind the camera: pale walls like this one, a tall
+// the rest of the gallery, behind the camera: dark walls like this one, a tall
 // window-like softbox at the key light's azimuth, and black cards at both
 // sides, the photographer's trick that gives clear glass its dark edges
 vec3 env(vec3 d) {
-    vec3 c = mix(vec3(0.50, 0.49, 0.47), vec3(0.74, 0.73, 0.71), smoothstep(-0.40, 0.50, d.y));
+    vec3 c = mix(vec3(0.012, 0.012, 0.013), vec3(0.035, 0.035, 0.038), smoothstep(-0.40, 0.50, d.y));
     float az = atan(d.x, d.z);                       // 0 = towards the camera
     float tall = smoothstep(-0.45, -0.05, d.y) * smoothstep(0.95, 0.55, d.y);
     float key = atan(gKeyDir.x, gKeyDir.z);
     c += KEY_COL * 5.0 * tall * smoothstep(0.12, 0.05, abs(az - key));          // softbox
-    c += vec3(1.6) * tall * smoothstep(0.30, 0.10, abs(az - 0.50)) * smoothstep(-0.25, 0.15, d.y); // broad fill: a sheen that sweeps the front face
+    c += vec3(1.4) * tall * smoothstep(0.30, 0.10, abs(az - 0.50)) * smoothstep(-0.25, 0.15, d.y); // broad fill: a sheen that sweeps the front face
     float card = smoothstep(1.05, 1.25, abs(az)) * smoothstep(2.05, 1.85, abs(az));
     return c * (1.0 - 0.92 * card * smoothstep(-0.6, -0.2, d.y));
 }
@@ -306,18 +308,18 @@ float glassAO(vec3 p, vec3 n) {
 }
 
 // incoming light at a room point; full = with the glass's shadow and occlusion.
-// The key is a distant light (even on the wall behind the text); a broad wash
-// pools gently on the painting, the way a gallery lights a wall.
+// The key is a distant light shaped into a soft spot on the glass and the
+// painting, with a little spill; past its edge the room falls away to dark.
 vec3 light(vec3 p, vec3 n, bool full) {
-    float ndl = max(dot(n, gKeyDir), 0.0);
+    vec3 q = p - SPOT_AT;                            // distance from the beam's axis, across the beam
+    float pool = smoothstep(SPOT_R, 0.3 * SPOT_R, length(q - dot(q, gKeyDir) * gKeyDir));
+    float ndl = max(dot(n, gKeyDir), 0.0) * pool;
     vec3 sh = vec3(1.0);
     float ao = cornerAO(p);
     if (full) {
         if (ndl > 0.0) sh = glassShadow(p + n * 0.002, gKeyDir, 1e3);
         ao *= glassAO(p, n);
     }
-    vec2 pw = (p.xy - vec2(0.45, 1.20)) / vec2(1.6, 1.3);
-    float pool = n.z > 0.5 ? exp(-dot(pw, pw)) : 0.0;
     return KEY_COL * (KEY_I * ndl) * sh + (mix(GROUND, SKY, 0.5 + 0.5 * n.y) + WASH * pool) * ao;
 }
 
@@ -435,19 +437,19 @@ vec3 spectrum(float l) {                             // micrometres -> rough lin
 
 // ---------------------------------------------------------------- main
 void main() {
-    float ph = TAU * u_time / PERIOD;
+    float ph = TAU * u_time / PERIOD, sc = u_scroll * u_scroll * (3.0 - 2.0 * u_scroll);
     float yaw = 0.22 + 0.14 * sin(ph);               // +-8 degrees about a 13-degree rest
     gCs = vec2(cos(yaw), sin(yaw));
 
-    // key light: rest position, a slow drift, and the pointer
+    // key light: rest position, a slow drift, the pointer, and the scroll (it swings to the right and drops)
     vec2 dr = vec2(sin(TAU * u_time / 29.0), sin(TAU * u_time / 37.0 + 1.0));
-    gKeyDir = normalize(vec3(-0.62 + 0.55 * u_ptr.x + 0.05 * dr.x, 0.80 + 0.10 * u_ptr.y + 0.03 * dr.y, 0.45));
+    gKeyDir = normalize(vec3(-0.62 + 0.55 * u_ptr.x + 0.05 * dr.x + 0.70 * sc, 0.80 + 0.10 * u_ptr.y + 0.03 * dr.y - 0.15 * sc, 0.45));
 
-    cWall  = toLinear(vec3(236.0, 233.0, 225.0) / 255.0);  // bone
-    cFloor = toLinear(vec3(190.0, 184.0, 174.0) / 255.0);  // warm stone, a step below the wall
+    cWall  = toLinear(vec3( 86.0,  83.0,  88.0) / 255.0);  // charcoal
+    cFloor = toLinear(vec3( 74.0,  71.0,  68.0) / 255.0);  // dark stone, a step above the wall
     cBlue  = toLinear(vec3( 27.0,  42.0, 145.0) / 255.0);  // deep ultramarine
     cRed   = toLinear(vec3(226.0,  64.0,  36.0) / 255.0);  // vermilion
-    cBlack = toLinear(vec3( 24.0,  23.0,  24.0) / 255.0);
+    cLine = toLinear(vec3(236.0, 233.0, 225.0) / 255.0);  // the line: bone on the dark wall
     cOchre = toLinear(vec3(203.0, 146.0,  44.0) / 255.0);
 
     // six wavelengths 430..660 nm: Cauchy index A + B / lambda^2 (dense flint),
@@ -461,17 +463,15 @@ void main() {
     }
     for (int k = 0; k < NWL; k++) gW[k] /= sum;
 
-    // camera: slight parallax with the pointer, a very slow sway
-    vec3 ro = vec3(0.45 + 0.35 * u_ptr.x + 0.08 * sin(ph * 0.5), 2.05 + 0.12 * u_ptr.y, 7.5);
+    // camera: slight parallax with the pointer, a very slow sway; scrolling away orbits it up, right and in
+    vec3 ro = vec3(0.45 + 0.35 * u_ptr.x + 0.08 * sin(ph * 0.5) + 0.80 * sc, 2.05 + 0.12 * u_ptr.y + 0.70 * sc, 7.5 - 0.7 * sc);
     vec3 ta = vec3(0.40, 1.00, -0.60);
     vec3 cw = normalize(ta - ro);
-    vec3 cu = normalize(cross(cw, vec3(0.0, 1.0, 0.0)));
-    vec3 cv = cross(cu, cw);
+    vec3 cu = normalize(cross(cw, vec3(0.0, 1.0, 0.0))), cv = cross(cu, cw);
     mat3 cam = mat3(cu, cv, cw);
     gPix = 1.0 / (FOCAL * u_fit);
 
-    gEvals = 0;
-    gEdge = false;
+    gEvals = 0; gEdge = false;
     vec2 fc = gl_FragCoord.xy;
 
     // does this pixel come near the glass at all? (box padded by ~3 px)

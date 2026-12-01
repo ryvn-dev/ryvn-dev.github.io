@@ -29,6 +29,7 @@
   var fpsWin = [], perfWin = [], fpsShownAt = 0;
   var ptr = [0.35, 0.2], ptrTarget = [0.35, 0.2], ptrRest = [0.35, 0.2], ptrSeen = -1e9;
   var center = [0, 0], fit = 1;
+  var scroll = 0, scrollTarget = 0;                // how far the hero has scrolled away, 0..1 (eased)
 
   function setState(state, reason) {
     hero.setAttribute('data-state', state);
@@ -96,7 +97,7 @@
     }
     gl.useProgram(prog);
     gl.bindVertexArray(gl.createVertexArray());
-    ['u_res', 'u_time', 'u_ptr', 'u_center', 'u_fit', 'u_spp', 'u_debug'].forEach(function (n) {
+    ['u_res', 'u_time', 'u_ptr', 'u_center', 'u_fit', 'u_spp', 'u_debug', 'u_scroll'].forEach(function (n) {
       U[n] = gl.getUniformLocation(prog, n);
     });
     gl.uniform1i(U.u_debug, 0);
@@ -141,6 +142,7 @@
     gl.uniform2f(U.u_center, center[0], center[1]);
     gl.uniform1f(U.u_fit, fit);
     gl.uniform1i(U.u_spp, spp);
+    gl.uniform1f(U.u_scroll, scroll);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
@@ -181,6 +183,7 @@
     var e = 1 - Math.exp(-dt / 0.5);                 // eased, ~0.5 s time constant
     ptr[0] += (ptrTarget[0] - ptr[0]) * e;
     ptr[1] += (ptrTarget[1] - ptr[1]) * e;
+    scroll += (scrollTarget - scroll) * (1 - Math.exp(-dt / 0.14));   // follows the page, never drives it
 
     adapt(now);
     draw();
@@ -213,6 +216,7 @@
       if (!initGL()) return;
       started = true; userPaused = false; frames = 0;
       spp = sppMax = (dprCap() > 1.25 && window.innerWidth > 900) ? 2 : 1;   // edge supersampling on desktop only
+      readScroll(); scroll = scrollTarget;                   // a page opened mid-scroll starts where it is
       resize();
       update();
     }).catch(function () { poster('fetch-failed'); });
@@ -242,6 +246,14 @@
     ptrTarget[1] = Math.max(-1, Math.min(1, 1 - ((ev.clientY - r.top) / r.height) * 2));
     ptrSeen = performance.now();
   }, { passive: true });
+
+  // scrolling out of the hero orbits the camera and swings the key light (see main() in the shader).
+  // Read-only and passive: the page scrolls as usual; reduced motion keeps the scene still.
+  function readScroll() {
+    var h = hero.offsetHeight || 1;
+    scrollTarget = reduce.matches ? 0 : Math.max(0, Math.min(1, window.scrollY / h));
+  }
+  window.addEventListener('scroll', readScroll, { passive: true });
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
@@ -278,7 +290,7 @@
       getSource().then(function (text) {
         source = source || text;
         pre.textContent = text;
-        meta.textContent = text.split('\n').length + ' lines of GLSL ES 3.00';
+        meta.textContent = text.replace(/\n$/, '').split('\n').length + ' lines of GLSL ES 3.00';
         dialog.showModal();
         pre.scrollTop = 0;
       }).catch(function () { window.location.href = srcLink.href; });

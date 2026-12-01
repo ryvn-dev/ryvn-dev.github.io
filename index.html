@@ -6,64 +6,235 @@
 <title>Hao-Cheng Lo · What do you need done?</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Pre-launch review of apps built with AI, enquiry emails turned into checked records with a person approving, and real-time shaders for product pages.">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#e8e7e3">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#030304">
 <link rel="preload" href="assets/fonts/InstrumentSans-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/home/space-01.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="hero" id="hero" data-state="poster">
-  <div class="hero-visual" aria-hidden="true">
-    <picture>
-      <source media="(max-width:760px)" srcset="assets/hero-poster-phone.jpg">
-      <img src="assets/hero-poster.jpg" alt="" decoding="async">
-    </picture>
-    <canvas class="hero-canvas"></canvas>
-  </div>
-  <div class="wrap hero-inner">
-    <nav class="nav" aria-label="Pages" data-load style="--d:700ms">
-      <a href="review/">Review</a>
-      <a href="enquiries/">Enquiries</a>
-      <a href="graphics/">Graphics</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="hero-copy">
-      <p class="kicker" data-load style="--d:80ms"><span class="name">Hao-Cheng Lo</span> · engineer for the parts vibe coding can't finish</p>
-      <h1 class="display lines" aria-label="What do you need done?">
-        <span class="line" aria-hidden="true"><span data-line style="--i:0">What do you</span></span>
-        <span class="line" aria-hidden="true"><span data-line style="--i:1">need done?</span></span>
-      </h1>
-      <nav class="jobs" aria-label="What you need">
-        <a class="job" href="review/" data-load style="--d:520ms"><span class="job__text">Launch the app we built with AI, without a security or money bug</span><span class="job__key" aria-hidden="true"><span>&rarr;</span></span></a>
-        <a class="job job--verm" href="enquiries/" data-load style="--d:620ms"><span class="job__text">Turn incoming enquiries into checked records, with a person approving</span><span class="job__key" aria-hidden="true"><span>&rarr;</span></span></a>
-      </nav>
-      <p class="third" data-load style="--d:760ms"><a href="graphics/">Real-time 3D and shaders for product pages &rarr;</a></p>
-    </div>
-    <div class="hero-stage"></div>
-    <div class="hud">
-      <span><span data-hud-mode>still frame</span> · WebGL2 · raymarched SDF · one fragment shader<span hidden> · <span data-fps>--</span> fps</span> · <a class="hud-src" href="shaders/hero.frag">view source</a></span>
-      <button type="button" class="hud-btn" hidden>Pause</button>
-    </div>
-  </div>
-  <dialog class="src-dialog" id="hero-source" aria-labelledby="hero-source-title">
-    <div class="src-head">
-      <p id="hero-source-title"><strong>shaders/hero.frag</strong> · <span data-src-meta></span> · the file running above</p>
-      <a href="shaders/hero.frag">raw file</a>
-      <form method="dialog"><button type="submit" class="hud-btn src-close">Close</button></form>
-    </div>
-    <pre tabindex="0"></pre>
-  </dialog>
+<header class="bar">
+  <p class="bar__id"><span class="bar__name">Hao-Cheng Lo</span><span class="bar__what"> · engineer for the parts vibe coding can't finish</span></p>
+  <nav class="bar__nav" aria-label="Pages">
+    <a href="review/">Review</a>
+    <a href="enquiries/">Enquiries</a>
+    <a href="graphics/">Graphics</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
 <main id="main">
 
-<section class="proof on-bone" aria-labelledby="proof-title">
+<section class="gallery" aria-labelledby="gallery-title">
+  <div class="gallery__head">
+    <h1 class="mega" id="gallery-title">Front-end work</h1>
+    <p class="label gallery__count" aria-hidden="true">01&thinsp;&ndash;&thinsp;05</p>
+  </div>
+
+  <article class="feature">
+    <div class="feature__amb" aria-hidden="true"><img src="assets/home/space-01-amb.jpg" width="320" height="180" alt="" decoding="async"></div>
+    <a class="tile tile--feature" href="space/" data-tile>
+      <span class="tile__media" aria-hidden="true">
+        <span class="tile__frame">
+          <picture>
+            <source type="image/webp" srcset="assets/home/space-01.webp">
+            <img src="assets/home/space-01.jpg" width="1672" height="941" alt="" decoding="async" fetchpriority="high">
+          </picture>
+          <video muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true" width="1280" height="720" data-loop><source src="assets/space/01-plain-loop.mp4" type="video/mp4"></video>
+          <span class="tile__sun"></span>
+        </span>
+      </span>
+      <span class="tile__grain" aria-hidden="true"></span>
+      <span class="tile__marks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="tile__top"><span class="label">01 · Concept page</span><span class="label" aria-hidden="true">space/</span></span>
+      <span class="tile__body">
+        <h2 class="tile__title">Talik</h2>
+        <span class="label tile__tech">Pictures drawn in WebGL, with fog and grain</span>
+      </span>
+    </a>
+  </article>
+
+  <div class="tiles">
+    <div class="cell cell--glow" data-reveal>
+      <div class="cell__amb" aria-hidden="true"><img src="assets/home/solid-amb.jpg" width="320" height="240" alt="" loading="lazy" decoding="async"></div>
+      <a class="tile tile--half tile--solid" href="graphics/" data-tile>
+        <span class="tile__media" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 47.99rem)" type="image/webp" srcset="assets/home/solid-phone.webp">
+            <source type="image/webp" srcset="assets/home/solid.webp">
+            <img src="assets/graphics-poster.jpg" width="1360" height="1020" alt="" loading="lazy" decoding="async">
+          </picture>
+          <span class="tile__bloom">
+            <picture>
+              <source media="(max-width: 47.99rem)" type="image/webp" srcset="assets/home/solid-phone.webp">
+              <source type="image/webp" srcset="assets/home/solid.webp">
+              <img src="assets/graphics-poster.jpg" width="1360" height="1020" alt="" loading="lazy" decoding="async">
+            </picture>
+          </span>
+        </span>
+        <span class="tile__marks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="tile__top"><span class="label">02 · Graphics</span><span class="label" aria-hidden="true">graphics/</span></span>
+        <span class="tile__body">
+          <h2 class="tile__title">Dot-screen solid</h2>
+          <span class="label tile__tech">One fragment shader: a Steinmetz solid cut by a plane</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="cell" data-reveal style="--i:1">
+      <a class="tile tile--half tile--stage" href="enquiries/#walk" data-tile>
+        <span class="tile__media stage" aria-hidden="true">
+          <span class="stage__cone"></span>
+          <span class="stage__obj stage__obj--win">
+            <img srcset="assets/home/enquiries-win-960.webp 960w, assets/home/enquiries-win.webp 1906w" sizes="(max-width: 47.99rem) 190vw, 60vw" src="assets/home/enquiries-win.webp" width="1906" height="1168" alt="" loading="lazy" decoding="async">
+          </span>
+        </span>
+        <span class="tile__marks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="tile__top"><span class="label">03 · Enquiries</span><span class="label" aria-hidden="true">enquiries/#walk</span></span>
+        <span class="tile__body">
+          <h2 class="tile__title">Email walkthrough</h2>
+          <span class="label tile__tech">Pinned scroll walkthrough: one window, four steps</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="cell" data-reveal>
+      <a class="tile tile--half tile--stage tile--green" href="review/" data-tile>
+        <span class="tile__media stage" aria-hidden="true">
+          <picture class="stage__ground">
+            <source media="(max-width: 47.99rem)" type="image/webp" srcset="assets/home/review-ground-phone.webp">
+            <img src="assets/home/review-ground.webp" width="1400" height="1050" alt="" loading="lazy" decoding="async">
+          </picture>
+          <span class="stage__cone"></span>
+          <span class="stage__obj stage__obj--sheet">
+            <img srcset="assets/home/review-report-900.webp 900w, assets/home/review-report.webp 1812w" sizes="(max-width: 47.99rem) 150vw, 60vw" src="assets/home/review-report.webp" width="1812" height="1500" alt="" loading="lazy" decoding="async">
+          </span>
+        </span>
+        <span class="tile__marks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="tile__top"><span class="label">04 · Review</span><span class="label" aria-hidden="true">review/</span></span>
+        <span class="tile__body">
+          <h2 class="tile__title">Annotated report</h2>
+          <span class="label tile__tech">Tags and margin notes written in as you scroll</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="cell" data-reveal style="--i:1">
+      <a class="tile tile--half tile--video" href="graphics/#work-scroll3d" data-tile>
+        <span class="tile__media" aria-hidden="true">
+          <video muted loop playsinline preload="none" poster="assets/3d-section-poster.jpg" width="1280" height="720" data-loop><source src="assets/3d-section-loop.mp4" type="video/mp4"></video>
+        </span>
+        <span class="tile__marks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="tile__top"><span class="label">05 · Graphics</span><span class="label" aria-hidden="true">graphics/#work-scroll3d</span></span>
+        <span class="tile__body">
+          <h2 class="tile__title">Scroll-driven 3D</h2>
+          <span class="label tile__tech">Sixteen Blender scenes tied to scroll, pre-rendered</span>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <div class="gallery__head gallery__head--sub" data-reveal>
+    <h2 class="mega mega--sub" id="papers-title">Paper demos</h2>
+    <p class="label gallery__count" aria-hidden="true">01</p>
+  </div>
+  <p class="papers__lead" data-reveal>Graphics papers turned into pages you can move. Each one names the paper and says what was implemented.</p>
+
+  <div class="tiles tiles--papers">
+    <div class="cell" data-reveal>
+      <a class="tile tile--wide tile--video" href="lab/holder-dither/" data-tile>
+        <span class="tile__media" aria-hidden="true">
+          <video muted loop playsinline preload="none" poster="assets/home/holder-dither-poster.jpg" width="1160" height="544" data-loop><source src="assets/home/holder-dither-loop.mp4" type="video/mp4"></video>
+        </span>
+        <span class="tile__marks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="tile__top"><span class="label">P01 · Paper demo</span><span class="label" aria-hidden="true">lab/holder-dither/</span></span>
+        <span class="tile__body">
+          <h3 class="tile__title">Hölder dither</h3>
+          <span class="label tile__tech">arXiv 2611.39169 · one shader, written from the formulas</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="take" aria-labelledby="take-title">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 class="sec-title" id="take-title">What I take on</h2>
+      <p>Three jobs, each with its own page: what you hold at each step, what gets checked, and what was measured.</p>
+    </div>
+
+    <article class="svc" aria-labelledby="case-review" data-reveal>
+      <p class="label svc__no" aria-hidden="true">01</p>
+      <h3 class="svc__title" id="case-review">Pre-launch review</h3>
+      <div class="svc__text">
+        <p>AI assistants get an app to "it works on my screen" fast. What they do not give you is someone who did not write the code checking it against a written definition of correct.</p>
+        <p>I read the code and the database setup, read-only, and report what stands between the app and real users: who can get in, who can see whose data, whether the money adds up, and what happens when something fails.</p>
+      </div>
+      <div class="svc__more">
+        <div class="svc__sheet" data-ui>
+          <p class="svc__sheet-title">Independent review: a bookkeeping app for a small business</p>
+          <p>Read-only review of the repository. No code run, no live systems opened.</p>
+          <p>Findings: 0 critical · 1 high · 5 medium · 11 low</p>
+          <ol>
+            <li><span class="sev">High:</span> production data is not isolated from non-production work.</li>
+            <li><span class="sev">Medium:</span> no visible backup or restore plan.</li>
+            <li><span class="sev">Medium:</span> sign-in hardening lives in settings that the code does not show.</li>
+            <li><span class="sev">Medium:</span> no automatic test gate before deploy.</li>
+            <li><span class="sev">Medium:</span> the database rules are tested as text, never run.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="svc__side">
+        <p class="svc__num"><span class="svc__fig">17</span><span class="svc__what">findings in a read-only review of a production bookkeeping app</span></p>
+        <a class="svc__link label" href="review/">How a review works</a>
+      </div>
+    </article>
+
+    <article class="svc" aria-labelledby="case-enquiries" data-reveal>
+      <p class="label svc__no" aria-hidden="true">02</p>
+      <h3 class="svc__title" id="case-enquiries">Enquiries to records</h3>
+      <div class="svc__text">
+        <p>Claude reads each enquiry email and fills in a draft record. Code checks every value against a word-for-word quote from the email, fixed rules decide whether the draft is ready, and nothing is saved until a person presses Approve.</p>
+      </div>
+      <div class="svc__side">
+        <p class="svc__num"><span class="svc__fig">262<small>of 264</small></span><span class="svc__what">fields read correctly from 24 sample enquiry emails, a replay of recorded model outputs</span></p>
+        <a class="svc__link label" href="enquiries/">Follow one email through</a>
+      </div>
+    </article>
+
+    <article class="svc" aria-labelledby="case-graphics" data-reveal>
+      <p class="label svc__no" aria-hidden="true">03</p>
+      <h3 class="svc__title" id="case-graphics">Real-time graphics</h3>
+      <div class="svc__text">
+        <p>The glass picture on the graphics page is a still frame of one fragment shader. No meshes, no textures, no libraries.</p>
+      </div>
+      <div class="svc__more">
+        <div class="svc__fx">
+          <div class="effects">
+            <figure><img src="assets/effect-game-05-burger-road.png" width="360" height="360" loading="lazy" decoding="async" alt="Icon of a singing burger game effect"><figcaption>A singing game that reads pitch</figcaption></figure>
+            <figure><img src="assets/effect-game-09-mood-swing-solo.png" width="360" height="360" loading="lazy" decoding="async" alt="Icon of a game effect"><figcaption>A camera game</figcaption></figure>
+            <figure><img src="assets/effect-beauty-01-korean-cutie.png" width="360" height="360" loading="lazy" decoding="async" alt="Icon of a beauty filter effect"><figcaption>A beauty filter</figcaption></figure>
+          </div>
+          <p class="effects__note">Published camera effects, built with face tracking and game logic.</p>
+        </div>
+      </div>
+      <div class="svc__side">
+        <p class="svc__num"><span class="svc__fig">510</span><span class="svc__what">lines of GLSL: the whole fragment shader behind the still glass picture on the graphics page</span></p>
+        <a class="svc__link label" href="graphics/">How the picture is made</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="proof" aria-labelledby="proof-title">
   <div class="wrap">
     <div class="proof__card" data-reveal>
-      <h2 class="title" id="proof-title">Numbers from the work itself</h2>
+      <h2 class="label proof__title" id="proof-title">Numbers from the work itself</h2>
       <div class="figures">
         <div class="figure">
           <p class="fig" data-roll>262<small>of 264</small></p>
@@ -82,82 +253,15 @@
           <p>findings in a read-only review of a production bookkeeping app: 0 critical, 1 high, 5 medium, 11 low.</p>
         </div>
       </div>
-      <p class="proof__note small muted">Sources: <a href="enquiries/#results">the enquiry demo's evaluation</a> and <a href="review/sample-report.html">the sample report</a>. The enquiry numbers are a replay of recorded model outputs on emails written for the demo. A real inbox is messier, so they show that the checks work as designed, not how accurate it would be on your mail.</p>
+      <p class="proof__note">Sources: <a href="enquiries/#results">the enquiry demo's evaluation</a> and <a href="review/sample-report.html">the sample report</a>. The enquiry numbers are a replay of recorded model outputs on emails written for the demo. A real inbox is messier, so they show that the checks work as designed, not how accurate it would be on your mail.</p>
     </div>
   </div>
 </section>
 
-<section class="take section" aria-labelledby="take-title">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 class="head" id="take-title">What I take on</h2>
-      <p>Three jobs, each with its own page: what you hold at each step, what gets checked, and what was measured.</p>
-    </div>
-  </div>
-
-  <article class="band on-ultra" aria-labelledby="band-review">
-    <div class="wrap band__grid">
-      <div class="band__text" data-reveal>
-        <h3 class="band__title" id="band-review">Pre-launch review</h3>
-        <p>AI assistants get an app to "it works on my screen" fast. What they do not give you is someone who did not write the code checking it against a written definition of correct.</p>
-        <p>I read the code and the database setup, read-only, and report what stands between the app and real users: who can get in, who can see whose data, whether the money adds up, and what happens when something fails.</p>
-        <div class="actions"><a class="button button--paper" href="review/">How a review works</a></div>
-      </div>
-      <div class="band__art" data-reveal style="--i:2">
-        <div class="sheet sheet--cut" data-ui data-sheet>
-          <p class="sheet__title">Independent review: a bookkeeping app for a small business</p>
-          <p class="sheet__meta">Read-only review of the repository. No code run, no live systems opened.</p>
-          <p class="sheet__count">Findings: 0 critical · 1 high · 5 medium · 11 low</p>
-          <ol>
-            <li><span class="sev">High:</span> production data is not isolated from non-production work.</li>
-            <li><span class="sev">Medium:</span> no visible backup or restore plan.</li>
-            <li><span class="sev">Medium:</span> sign-in hardening lives in settings that the code does not show.</li>
-            <li><span class="sev">Medium:</span> no automatic test gate before deploy.</li>
-            <li><span class="sev">Medium:</span> the database rules are tested as text, never run.</li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </article>
-
-  <article class="band band--right on-verm" aria-labelledby="band-enquiries">
-    <div class="wrap band__grid">
-      <div class="band__text" data-reveal>
-        <h3 class="band__title" id="band-enquiries">Enquiries to records</h3>
-        <p>Claude reads each enquiry email and fills in a draft record. Code checks every value against a word-for-word quote from the email, fixed rules decide whether the draft is ready, and nothing is saved until a person presses Approve.</p>
-        <div class="actions"><a class="button" href="enquiries/">Follow one email through</a></div>
-      </div>
-      <div class="band__art" data-reveal style="--i:2">
-        <img class="shot" src="assets/demo-inbox.png" width="1440" height="900" loading="lazy" decoding="async" alt="The demo's inbox: each sample enquiry listed with its route, such as Ready for approval or Needs attention.">
-      </div>
-    </div>
-  </article>
-
-  <article class="band band--statement on-ink" aria-labelledby="band-graphics">
-    <div class="wrap band__grid">
-      <div class="band__text" data-reveal>
-        <h3 class="band__title" id="band-graphics">Real-time graphics</h3>
-      </div>
-      <p class="band__say" data-reveal style="--i:1">The picture at the top of this page is one fragment shader running in your browser. No meshes, no textures, no libraries.</p>
-      <div class="band__art" data-reveal style="--i:2">
-        <div>
-          <div class="effects">
-            <figure><img src="assets/effect-game-05-burger-road.png" width="360" height="360" decoding="async" alt="Icon of a singing burger game effect"><figcaption>A singing game that reads pitch</figcaption></figure>
-            <figure><img src="assets/effect-game-09-mood-swing-solo.png" width="360" height="360" decoding="async" alt="Icon of a game effect"><figcaption>A camera game</figcaption></figure>
-            <figure><img src="assets/effect-beauty-01-korean-cutie.png" width="360" height="360" decoding="async" alt="Icon of a beauty filter effect"><figcaption>A beauty filter</figcaption></figure>
-          </div>
-          <p class="effects__note small muted">Published camera effects, built with face tracking and game logic.</p>
-        </div>
-        <div class="actions"><a class="button button--yellow" href="graphics/">How the picture is made</a></div>
-      </div>
-    </div>
-  </article>
-</section>
-
-<section class="howto section" aria-labelledby="howto-title">
+<section class="howto" aria-labelledby="howto-title">
   <div class="wrap howto__grid">
     <div class="howto__intro" data-reveal>
-      <h2 class="head" id="howto-title">How a first job goes</h2>
+      <h2 class="sec-title" id="howto-title">How a first job goes</h2>
       <p>You see what you are buying before you pay for it, and what was checked when you get it.</p>
     </div>
     <div class="slip" data-reveal style="--i:1">
@@ -187,15 +291,16 @@
   </div>
 </section>
 
-<section class="contact section" id="contact" aria-labelledby="contact-title">
+<section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <div class="coupon" data-reveal>
       <div class="coupon__left">
-        <h2 class="head" id="contact-title">Send me the job.</h2>
+        <h2 class="sec-title" id="contact-title">Send me the job.</h2>
         <p>In your own words. You get the one-page definition back before any price.</p>
       </div>
       <div class="coupon__right">
         <ul class="nums">
+          <li><a class="text-link" href="mailto:ryvn@rsrvlabs.com">ryvn@rsrvlabs.com</a></li>
           <li><a class="text-link" href="https://github.com/ryvn-dev">GitHub profile</a></li>
           <li><a class="text-link" href="https://github.com/ryvn-dev/enquiry-to-crm-demo">Source of the enquiry demo</a></li>
           <li><a class="text-link" href="review/checklist.html">The checklist a review works from</a></li>
@@ -224,6 +329,6 @@
 </footer>
 
 <script src="js/site.js" defer></script>
-<script src="js/hero.js" defer></script>
+<script src="js/home.js" defer></script>
 </body>
 </html>

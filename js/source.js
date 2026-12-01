@@ -1,4 +1,4 @@
-/* source.js: on the graphics page, shows the header of the very shader file the home page runs.
+/* source.js: on the graphics page, shows the header of the shader file behind the still glass picture.
    Same-origin fetch; without JS the link to the raw file stays. */
 (function () {
   'use strict';

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talik, a concept page for a survey of a frozen moon · Hao-Cheng Lo</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="A concept landing page: five pictures of a frozen ocean moon, the first one moving, tied together by one WebGL shader that adds mist, film grain and an iris cut between scenes as you scroll.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06080b">
+<link rel="preload" href="../assets/fonts/InstrumentSans-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/space/01-plain.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="../css/space.css">
+<script>
+  (function (d) {
+    d.classList.add('js');
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!still && 'WebGL2RenderingContext' in window) d.classList.add('sp-live');
+  })(document.documentElement);
+</script>
+<script src="../js/space.js" defer></script>
+</head>
+<body class="sp">
+<a class="sp-skip" href="#main">Skip to content</a>
+
+<header class="sp-head">
+  <a class="sp-wordmark" href="../">Hao-Cheng Lo</a>
+  <nav class="sp-nav" aria-label="Pages">
+    <a href="../review/">Review</a>
+    <a href="../enquiries/">Enquiries</a>
+    <a href="../graphics/">Graphics</a>
+  </nav>
+</header>
+
+<canvas class="sp-canvas" data-film-canvas aria-hidden="true"></canvas>
+<div class="sp-scrim" aria-hidden="true"></div>
+
+<div class="sp-hud" aria-hidden="true">
+  <i class="sp-corner sp-corner--tl"></i><i class="sp-corner sp-corner--tr"></i><i class="sp-corner sp-corner--bl"></i><i class="sp-corner sp-corner--br"></i>
+  <p class="sp-hud__bl">
+    <span class="sp-hud__count"><span data-hud-count>01</span><span class="sp-hud__of">&thinsp;/&thinsp;05</span></span>
+    <span class="sp-hud__place" data-hud-place>Landing site</span>
+  </p>
+  <p class="sp-hud__br">
+    <span class="sp-hud__row"><span class="sp-hud__k">MET</span><span data-hud-clock>038&thinsp;&middot;&thinsp;06:12:09</span></span>
+    <span class="sp-hud__row"><span class="sp-hud__k" data-hud-temp-label>Surface</span><span data-hud-temp>&minus;181&thinsp;&deg;C</span></span>
+  </p>
+  <p class="sp-cue" data-hud-cue><span class="sp-cue__line"></span>Scroll</p>
+</div>
+
+<nav class="sp-rail" aria-label="Scenes" data-rail>
+  <a href="#beat-1" aria-label="Scene 1, landing site"><span>01</span></a>
+  <a href="#beat-2" aria-label="Scene 2, rime plain"><span>02</span></a>
+  <a href="#beat-3" aria-label="Scene 3, walk six"><span>03</span></a>
+  <a href="#beat-4" aria-label="Scene 4, habitat"><span>04</span></a>
+  <a href="#beat-5" aria-label="Scene 5, orbit"><span>05</span></a>
+</nav>
+<a class="sp-source" href="../shaders/space-scene.frag">View shader source</a>
+
+<main id="main" class="sp-film">
+
+  <section class="sp-beat sp-beat--hero" id="beat-1" data-beat data-place="Landing site" data-day="38" data-temp-label="Surface" data-temp="&minus;181&thinsp;&deg;C" aria-labelledby="beat-1-title">
+    <picture class="sp-beat__still">
+      <source type="image/webp" srcset="../assets/space/01-plain.webp">
+      <img src="../assets/space/01-plain.jpg" width="1672" height="941" alt="An astronaut walks alone across a cracked ice plain towards a low amber sun; a ringed giant planet fills the upper right of the sky." decoding="async" fetchpriority="high">
+    </picture>
+    <div class="sp-copy">
+      <p class="sp-kicker"><span class="sp-ln"><span><span class="sp-kicker__no">(01)</span>Survey mission</span></span></p>
+      <h1 class="sp-title" id="beat-1-title"><span class="sp-ln"><span>Talik</span></span></h1>
+      <p class="sp-lead"><span class="sp-ln"><span>A frozen moon. Under twelve kilometres</span></span> <span class="sp-ln"><span>of ice, an ocean that has never seen light.</span></span> <span class="sp-ln"><span>We went to listen.</span></span></p>
+      <p class="sp-note"><span class="sp-ln"><span>Concept page. Not a client project.</span></span> <span class="sp-ln"><span>Stills and the opening clip generated with AI;</span></span> <span class="sp-ln"><span>the cuts, mist, grain and light are code running in your browser.</span></span></p>
+    </div>
+  </section>
+
+  <section class="sp-beat" id="beat-2" data-beat data-place="Rime plain" data-day="41" data-temp-label="Surface" data-temp="&minus;183&thinsp;&deg;C" aria-labelledby="beat-2-title">
+    <picture class="sp-beat__still">
+      <source type="image/webp" srcset="../assets/space/02-ripple.webp">
+      <img src="../assets/space/02-ripple.jpg" width="1672" height="941" alt="Close to the ice, rings spread across a thin film of water; the sun sits on the far horizon." decoding="async" loading="lazy">
+    </picture>
+    <div class="sp-copy">
+      <p class="sp-kicker"><span class="sp-ln"><span><span class="sp-kicker__no">(02)</span>Day 41, rime plain</span></span></p>
+      <h2 class="sp-title" id="beat-2-title"><span class="sp-ln"><span>The ice</span></span> <span class="sp-ln"><span>moves</span></span></h2>
+      <p class="sp-lead"><span class="sp-ln"><span>Rings spread from a crack no wider than a hand.</span></span> <span class="sp-ln"><span>Something below is warmer than it should be.</span></span></p>
+    </div>
+  </section>
+
+  <section class="sp-beat" id="beat-3" data-beat data-place="Walk six" data-day="44" data-temp-label="Surface" data-temp="&minus;179&thinsp;&deg;C" aria-labelledby="beat-3-title">
+    <picture class="sp-beat__still">
+      <source type="image/webp" srcset="../assets/space/03-visor.webp">
+      <img src="../assets/space/03-visor.jpg" width="1671" height="941" alt="A frosted helmet in profile; its mirrored visor reflects the low sun, the ice and the ringed planet." decoding="async" loading="lazy">
+    </picture>
+    <div class="sp-copy">
+      <p class="sp-kicker"><span class="sp-ln"><span><span class="sp-kicker__no">(03)</span>Day 44, walk six</span></span></p>
+      <h2 class="sp-title" id="beat-3-title"><span class="sp-ln"><span>Look</span></span> <span class="sp-ln"><span>up</span></span></h2>
+      <p class="sp-lead"><span class="sp-ln"><span>The giant fills a third of the sky.</span></span> <span class="sp-ln"><span>It has not set since we landed.</span></span></p>
+    </div>
+  </section>
+
+  <section class="sp-beat" id="beat-4" data-beat data-place="Habitat" data-day="52" data-temp-label="Cabin" data-temp="+19&thinsp;&deg;C" aria-labelledby="beat-4-title">
+    <picture class="sp-beat__still">
+      <source type="image/webp" srcset="../assets/space/04-porthole.webp">
+      <img src="../assets/space/04-porthole.jpg" width="1671" height="941" alt="From a dark cabin, a round porthole rimmed with frost looks out on the ice and the sun; a warm beam falls on the wall." decoding="async" loading="lazy">
+    </picture>
+    <div class="sp-copy">
+      <p class="sp-kicker"><span class="sp-ln"><span><span class="sp-kicker__no">(04)</span>Day 52, habitat</span></span></p>
+      <h2 class="sp-title" id="beat-4-title"><span class="sp-ln"><span>Keep the</span></span> <span class="sp-ln"><span>light in</span></span></h2>
+      <p class="sp-lead"><span class="sp-ln"><span>Frost grows on the glass every night.</span></span> <span class="sp-ln"><span>Every morning we scrape it clear.</span></span></p>
+    </div>
+  </section>
+
+  <section class="sp-beat" id="beat-5" data-beat data-place="Orbit one" data-day="60" data-temp-label="Surface" data-temp="&minus;186&thinsp;&deg;C" aria-labelledby="beat-5-title">
+    <picture class="sp-beat__still">
+      <source type="image/webp" srcset="../assets/space/05-limb.webp">
+      <img src="../assets/space/05-limb.jpg" width="1671" height="941" alt="The curved edge of the moon seen from orbit, a thin teal line of atmosphere, the sun breaking over it; the ringed planet hangs above." decoding="async" loading="lazy">
+    </picture>
+    <div class="sp-copy">
+      <p class="sp-kicker"><span class="sp-ln"><span><span class="sp-kicker__no">(05)</span>Day 60, orbit one</span></span></p>
+      <h2 class="sp-title" id="beat-5-title"><span class="sp-ln"><span>Leaving</span></span> <span class="sp-ln"><span>at dawn</span></span></h2>
+      <p class="sp-lead"><span class="sp-ln"><span>From up here the whole ocean</span></span> <span class="sp-ln"><span>fits behind one curve of ice.</span></span></p>
+    </div>
+  </section>
+
+</main>
+
+<section class="sp-close" id="end" data-film-end aria-labelledby="end-title">
+  <div class="sp-close__in">
+    <p class="sp-close__kicker"><span class="sp-close__no">(06)</span>End of the reel</p>
+    <h2 class="sp-close__title" id="end-title">Lights up</h2>
+    <p class="sp-close__lead">Five pictures, one of them moving, and one shader that ties them together while you scroll. The work I take on is on these pages.</p>
+    <ul class="sp-close__list">
+      <li><a class="sp-close__link" href="../graphics/"><span class="sp-close__name">Real-time graphics</span><span class="sp-close__what">Shaders and 3D for product pages, like this one</span><span class="sp-close__go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="sp-close__link" href="../review/"><span class="sp-close__name">Pre-launch review</span><span class="sp-close__what">A read-only check of an app built with AI, before real users and money go on it</span><span class="sp-close__go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="sp-close__link" href="../enquiries/"><span class="sp-close__name">Enquiries</span><span class="sp-close__what">Enquiry emails turned into checked records, with a person approving</span><span class="sp-close__go" aria-hidden="true">&rarr;</span></a></li>
+      <li><a class="sp-close__link" href="../"><span class="sp-close__name">Home</span><span class="sp-close__what">All three on one page</span><span class="sp-close__go" aria-hidden="true">&rarr;</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="sp-foot">
+  <p class="sp-foot__note">Concept page. Not a client project. Stills and the opening clip generated with AI; the cuts, mist, grain and light are code running in your browser.</p>
+  <p class="sp-foot__links"><a href="../shaders/space-scene.frag">Shader source</a><a href="../js/space.js">Script</a><a href="../">Home</a></p>
+</footer>
+
+</body>
+</html>

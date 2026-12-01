@@ -1,0 +1,382 @@
+/* home.css: the home page only (loaded by index.html, every rule under body.home).
+   A dark gallery of entry points: full-bleed lit pictures with hairline corner marks and small
+   uppercase mono labels, a fixed bar in difference blend, type sized against the viewport width.
+   Shared rules in site.css stay as they are for the other pages. */
+
+html:has(> body.home) { background: #030304; color-scheme: dark; }
+
+.home {
+  /* sizes against a 1440 px design width (100vw / 1440), a 375 px one on phones */
+  --u: calc(100vw / 1440);
+  --m: max(1rem, calc(20 * var(--u)));                       /* outer margin */
+  --g: max(0.5rem, calc(10 * var(--u)));                     /* gap between tiles */
+  --pad: max(1.25rem, calc(36 * var(--u)));                  /* text inset inside a tile */
+  --mi: max(0.75rem, calc(14 * var(--u)));                   /* corner-mark inset */
+  --label: clamp(0.6875rem, calc(12 * var(--u)), 0.75rem);   /* 11-12 px mono */
+  --mega: clamp(2.75rem, calc(96 * var(--u)), 8rem);
+  --t-feature: clamp(2.5rem, calc(116 * var(--u)), 9.5rem);
+  --t-tile: clamp(1.5rem, calc(40 * var(--u)), 3.25rem);
+  --white: #f2f1ec;
+  --dim: rgba(242, 241, 236, 0.58);
+  --ease-media: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --h-ground: #030304;
+  --h-surface: #111113;
+  --h-surface-2: #19191c;
+  --h-ink: #ecebe6;
+  --h-bright: #f0f0ed;
+  --h-muted: #a3a19b;              /* 7.6:1 on the ground, 7.0:1 on the surface */
+  --h-mark: rgba(236, 235, 230, 0.46);
+  --h-gap: clamp(6rem, 12vw, 11rem);
+  background: var(--h-ground);
+  color: var(--h-ink);
+}
+@media (max-width: 47.99rem) {
+  .home {
+    --u: calc(100vw / 375);
+    --m: 1rem;
+    --g: 0.5rem;
+    --pad: 1.75rem;
+    --mi: 0.75rem;
+    --mega: calc(46 * var(--u));
+    --t-feature: calc(54 * var(--u));
+    --t-tile: calc(30 * var(--u));
+  }
+}
+.home :focus-visible { outline-color: var(--yellow); }
+.home .sheet :focus-visible, .home .fx-card :focus-visible, .home .slip :focus-visible { outline-color: var(--ultra); }
+.home .coupon :focus-visible { outline-color: var(--ink); }
+.home .muted { color: var(--h-muted); }
+.home .head { font-weight: 460; letter-spacing: -0.038em; }
+
+/* small uppercase mono: system ui-monospace stack, no mono font file is hosted here */
+.home .label { font-family: var(--mono); font-size: var(--label); line-height: 1.35; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 400; max-width: none; }
+
+/* ---------------------------------------------------------------- top bar: fixed, difference blend */
+.home .bar {
+  position: fixed; z-index: 30; top: var(--m); left: var(--m); right: var(--m);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 2rem;
+  font-family: var(--mono); font-size: var(--label); line-height: 1.35; letter-spacing: 0.04em; text-transform: uppercase;
+  color: #fff; mix-blend-mode: difference; pointer-events: none;
+}
+.home .bar > * { pointer-events: auto; }
+.home .bar__id { max-width: none; }
+.home .bar__name { font-weight: 600; }
+.home .bar__what { opacity: 0.62; }
+.home .bar__nav { display: flex; gap: max(1rem, calc(28 * var(--u))); }
+.home .bar__nav a { text-decoration: none; }
+.home .bar__nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.home .bar :focus-visible { outline: 1px solid #fff; outline-offset: 3px; }
+
+/* ---------------------------------------------------------------- gallery */
+.home .gallery { padding: max(3.75rem, calc(60 * var(--u))) var(--m) 0; }
+.home .gallery__head {
+  position: relative; z-index: 1;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem;
+  margin-bottom: max(0.75rem, calc(16 * var(--u)));
+}
+.home .mega {
+  font-size: var(--mega); line-height: 0.886; letter-spacing: -0.03em; text-transform: uppercase;
+  font-weight: 600; font-stretch: 75%; color: var(--white); margin-left: -0.03em; text-wrap: nowrap;
+}
+.home .gallery__count { color: var(--dim); padding-bottom: 0.2em; }
+
+/* a tile: one link, a full-bleed picture, marks in the corners, labels laid over the picture */
+.home .tile {
+  position: relative; display: block; overflow: hidden; isolation: isolate;
+  background: #08090b; color: var(--white); text-decoration: none; border-radius: 3px;
+}
+.home .tile:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+.home .tile__media { position: absolute; inset: 0; z-index: -1; }
+.home .tile__media picture, .home .tile__media img { display: block; width: 100%; height: 100%; }
+.home .tile__media img { object-fit: cover; }
+.home .tile__marks i { position: absolute; width: 14px; height: 14px; border: 0 solid rgba(255, 255, 255, 0.72); }
+.home .tile__marks i:nth-child(1) { top: var(--mi); left: var(--mi); border-top-width: 1px; border-left-width: 1px; }
+.home .tile__marks i:nth-child(2) { top: var(--mi); right: var(--mi); border-top-width: 1px; border-right-width: 1px; }
+.home .tile__marks i:nth-child(3) { bottom: var(--mi); left: var(--mi); border-bottom-width: 1px; border-left-width: 1px; }
+.home .tile__marks i:nth-child(4) { bottom: var(--mi); right: var(--mi); border-bottom-width: 1px; border-right-width: 1px; }
+.home .tile__top {
+  position: absolute; top: var(--pad); left: var(--pad); right: var(--pad);
+  display: flex; justify-content: space-between; gap: 1rem; text-shadow: 0 0 2.4rem rgba(0, 0, 0, 0.55);
+}
+.home .tile__top .label + .label { color: var(--dim); }
+.home .tile__body { position: absolute; left: var(--pad); right: var(--pad); bottom: var(--pad); text-shadow: 0 0 2.4rem rgba(0, 0, 0, 0.55); }
+.home .tile__title {
+  display: block; font-size: var(--t-tile); line-height: 0.9; letter-spacing: -0.025em; text-transform: uppercase;
+  font-weight: 600; font-stretch: 75%; max-width: 16ch;
+}
+.home .tile__tech { display: block; margin-top: 0.9rem; color: var(--dim); }
+
+/* the featured tile: about 80vh, the picture framed on its focal point, glow bleeding past its edges */
+.home .feature { position: relative; isolation: isolate; margin-bottom: max(5rem, calc(120 * var(--u))); }
+.home .feature__amb {
+  position: absolute; left: calc(-1 * var(--m)); right: calc(-1 * var(--m)); top: -30%; height: 175%;
+  z-index: -1; pointer-events: none; opacity: 0.75; filter: blur(26px) brightness(0.8) saturate(1.15);
+  -webkit-mask-image: linear-gradient(transparent 0, #000 24%, #000 58%, transparent 100%), linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(transparent 0, #000 24%, #000 58%, transparent 100%), linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+.home .feature__amb img { width: 100%; height: 100%; object-fit: cover; }
+.home .tile--feature { height: clamp(26rem, 80svh, 62rem); container-type: size; }
+.home .tile__frame {
+  /* the picture's own box (1672 x 941), sized to cover the tile and placed on --fx / --fy */
+  --fw: max(100cqw, 177.68cqh);
+  --fh: calc(var(--fw) / 1.7768);
+  position: absolute; width: var(--fw); height: var(--fh);
+  left: clamp(100cqw - var(--fw), 50cqw - var(--fw) * var(--fx, 0.5), 0px);
+  top: clamp(100cqh - var(--fh), 50cqh - var(--fh) * var(--fy, 0.5), 0px);
+  transform: scale(1.04); transform-origin: 69% 56%;
+}
+.home .tile__sun {
+  /* the low sun sits at 69.3% / 56.5% of the picture */
+  position: absolute; left: 69.3%; top: 56.5%; width: 46%; height: 22%; translate: -50% -50%;
+  background: radial-gradient(closest-side, rgba(255, 168, 92, 0.6), rgba(255, 120, 48, 0.2) 48%, transparent 100%);
+  mix-blend-mode: screen; opacity: 0.7; pointer-events: none;
+}
+.home .tile__grain {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.28; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.home .tile--feature .tile__body { top: 25%; bottom: auto; max-width: 42%; }
+.home .tile--feature .tile__title { font-size: var(--t-feature); line-height: 0.886; letter-spacing: -0.03em; max-width: 7ch; }
+.home .tile--feature .tile__tech { margin-top: 1.4rem; }
+
+/* the four half tiles, two by two */
+.home .tiles { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--g); }
+.home .cell { position: relative; isolation: isolate; }
+.home .tile--half { aspect-ratio: 4 / 3; }
+.home .tile--half .tile__media::after {
+  /* a floor of shade under the title so the picture never runs through the text */
+  content: ""; position: absolute; inset: 55% 0 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(4, 4, 5, 0.82), rgba(4, 4, 5, 0.4) 50%, transparent);
+}
+.home .tile--half .tile__media::before {
+  /* a little shade under the top labels as well */
+  content: ""; position: absolute; inset: 0 0 72%; z-index: 1; pointer-events: none;
+  background: linear-gradient(rgba(4, 4, 5, 0.5), transparent);
+}
+.home .tile__media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* 01's clip (1280 x 720) lies over its still in the still's own box, so it drifts with it; it fades
+   in once it plays (js/home.js adds .is-live) and never shows with reduced motion */
+.home .tile__frame video { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease; }
+
+/* 02: the solid fills the tile; a blurred copy blooms over it and a second one glows past the tile edges */
+.home .tile--solid .tile__media::after { inset: 62% 0 0; background: linear-gradient(to top, rgba(4, 4, 5, 0.7), transparent); }
+.home .tile__bloom { position: absolute; inset: 0; mix-blend-mode: screen; opacity: 0.5; filter: blur(16px) brightness(1.15); pointer-events: none; }
+.home .cell__amb {
+  /* the featured tile's ambient-glow values (artefakt .t-amb), sized to a half tile */
+  position: absolute; inset: -22% -5% -10%; z-index: -1; pointer-events: none;
+  opacity: 0.75; filter: blur(26px) brightness(0.9) saturate(1.35);
+  -webkit-mask-image: linear-gradient(transparent 0, #000 24%, #000 58%, transparent 100%), linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(transparent 0, #000 24%, #000 58%, transparent 100%), linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+.home .cell__amb img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 03 and 04: a lit product shot. The window is captured at 2x from the live page, tilted 14 deg,
+   and fills most of the frame, running off the right and bottom edges. Light falls from above. */
+.home .stage { background: radial-gradient(90% 75% at 46% 0%, #191b21 0%, #0c0d10 58%, #07080a 100%); perspective: 1500px; perspective-origin: 20% 10%; }
+.home .stage__ground { position: absolute; inset: 0; }
+.home .stage__ground img { width: 100%; height: 100%; object-fit: cover; }
+.home .tile--green .stage__ground::after { content: ""; position: absolute; inset: 0; background: radial-gradient(85% 75% at 46% 0%, transparent 0%, rgba(3, 8, 6, 0.55) 70%, rgba(3, 6, 5, 0.8) 100%); }
+.home .stage__cone {
+  position: absolute; inset: 0; pointer-events: none;
+  background: conic-gradient(from 158deg at 44% -30%, transparent 0deg, rgba(222, 228, 255, 0.11) 9deg, rgba(222, 228, 255, 0.11) 33deg, transparent 43deg);
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 95%); mask-image: linear-gradient(to bottom, #000 30%, transparent 95%);
+}
+.home .stage__obj {
+  position: absolute; left: 21%; top: 15%; width: 112%; aspect-ratio: 1906 / 1168;
+  transform-origin: 0 0; transform: rotateY(14deg) rotateX(4deg);
+  border-radius: 10px; overflow: hidden; background: #f7f7f4;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), -30px 50px 80px -20px rgba(0, 0, 0, 0.85); /* taste-skill-ignore: the staged object's own contact shadow */
+}
+.home .stage__obj--sheet { width: 96%; aspect-ratio: 1812 / 1500; border-radius: 6px; background: #f8f5ee; }
+.home .stage__obj img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.home .stage__obj::after {
+  /* light from above falling off toward the bottom, and a faint sheen on the glass */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 22%),
+    linear-gradient(to bottom, rgba(6, 7, 9, 0) 16%, rgba(6, 7, 9, 0.34) 50%, rgba(6, 7, 9, 0.8) 88%);
+}
+.home .tile--stage .tile__media::after { inset: 48% 0 0; background: linear-gradient(to top, rgba(4, 4, 5, 0.9), rgba(4, 4, 5, 0.5) 50%, transparent); }
+
+/* ---------------------------------------------------------------- tile motion: hover, focus, idle */
+@media (hover: hover) and (pointer: fine) {
+  .home .tile__tech { opacity: 0; transition: opacity 0.5s ease; }
+  .home .tile:is(:hover, :focus-visible) .tile__tech { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home .tile__media { transition: scale 1.2s var(--ease-media); }
+  .home .tile:is(:hover, :focus-visible) .tile__media { scale: 1.03; }
+  .home .tile__marks i { transition: translate 0.6s var(--ease-media); }
+  .home .tile:is(:hover, :focus-visible) .tile__marks i:nth-child(1) { translate: -4px -4px; }
+  .home .tile:is(:hover, :focus-visible) .tile__marks i:nth-child(2) { translate: 4px -4px; }
+  .home .tile:is(:hover, :focus-visible) .tile__marks i:nth-child(3) { translate: -4px 4px; }
+  .home .tile:is(:hover, :focus-visible) .tile__marks i:nth-child(4) { translate: 4px 4px; }
+  @media (hover: hover) and (pointer: fine) {
+    .home .tile__tech { translate: 0 0.4rem; transition: opacity 0.5s ease, translate 0.7s var(--ease-media); }
+    .home .tile:is(:hover, :focus-visible) .tile__tech { translate: 0 0; }
+  }
+  /* featured: slow drift, the sun breathing, a few pixels of pointer parallax (js/home.js sets --px / --py) */
+  .home .tile--feature .tile__media { translate: calc(var(--px, 0) * -8px) calc(var(--py, 0) * -6px); }
+  .home .tile--feature .tile__body { translate: calc(var(--px, 0) * 3px) calc(var(--py, 0) * 2px); }
+  .home .tile__frame { animation: home-drift 36s ease-in-out infinite alternate; }
+  .home .tile__sun { animation: home-breathe 7s ease-in-out infinite alternate; }
+  .home .tile.is-off .tile__frame, .home .tile.is-off .tile__sun { animation-play-state: paused; }
+  .home .tile__frame video.is-live { opacity: 1; }
+  /* the clip's own sun glow breathes: the CSS sun fades out under it instead of doubling it */
+  .home .tile__frame video.is-live ~ .tile__sun { filter: opacity(0); visibility: hidden; transition: filter 0.6s ease, visibility 0s linear 0.6s; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .home .proof__card[data-reveal] { transform: translateY(24px); }
+  .js .home .proof__card[data-reveal].is-in { transform: none; }
+}
+@keyframes home-drift { from { transform: scale(1.04); } to { transform: scale(1.1) translate(-0.5%, -0.3%); } }
+@keyframes home-breathe { from { opacity: 0.45; scale: 0.94; } to { opacity: 0.95; scale: 1.06; } }
+
+/* ---------------------------------------------------------------- phone */
+@media (max-width: 47.99rem) {
+  .home .bar { position: absolute; display: block; }
+  .home .bar__nav { margin-top: 0.6rem; gap: 1.1rem; }
+  .home .gallery { padding-top: 5.75rem; }
+  .home .tile--feature { height: 74svh; min-height: 30rem; --fx: 0.68; }
+  .home .tile--feature .tile__body { top: 5rem; max-width: 62%; }
+  .home .feature__amb { filter: blur(18px) brightness(0.8) saturate(1.15); }
+  .home .tiles { grid-template-columns: 1fr; }
+  .home .tile--half { aspect-ratio: 2 / 3; }
+  .home .cell__amb { filter: blur(18px) brightness(0.9) saturate(1.35); inset: -12% -4% -6%; }
+  .home .stage { perspective-origin: 10% 10%; }
+  .home .stage__obj { left: 13%; top: 21%; width: 190%; }
+  .home .stage__obj--sheet { left: 12%; top: 19%; width: 150%; }
+  .home .tile--solid .tile__media::after { inset: 52% 0 0; background: linear-gradient(to top, rgba(4, 4, 5, 0.9), rgba(4, 4, 5, 0.55) 55%, transparent); }
+}
+
+/* ================================================================ the sections below the gallery:
+   hairline rows on the dark ground, the same uppercase condensed headings and mono labels */
+.home .wrap { padding-inline: var(--m); max-width: none; }
+.home { --t-sec: clamp(2.25rem, calc(76 * var(--u)), 6.5rem); --line: rgba(255, 255, 255, 0.16); --soft: #c8c6bf; }
+@media (max-width: 47.99rem) { .home { --t-sec: calc(40 * var(--u)); } }
+.home .sec-title {
+  font-size: var(--t-sec); line-height: 0.9; letter-spacing: -0.03em; text-transform: uppercase;
+  font-weight: 600; font-stretch: 75%; color: var(--white); text-wrap: balance;
+}
+.home .sec-head { margin-bottom: max(2.5rem, calc(56 * var(--u))); align-items: end; }
+.home .sec-head p { color: var(--dim); max-width: 40ch; }
+
+/* services: three compact rows */
+.home .take { padding-top: max(6rem, calc(170 * var(--u))); }
+.home .svc {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--gutter); align-items: start;
+  padding-block: max(1.75rem, calc(36 * var(--u))) max(2.25rem, calc(48 * var(--u)));
+  border-top: 1px solid var(--line);
+}
+.home .svc:last-of-type { border-bottom: 1px solid var(--line); }
+.home .svc__no { grid-column: 1; color: var(--dim); padding-top: 0.5em; }
+.home .svc__title {
+  grid-column: 2 / span 3; font-size: var(--t-tile); line-height: 0.9; letter-spacing: -0.025em; text-transform: uppercase;
+  font-weight: 600; font-stretch: 75%; color: var(--white);
+}
+.home .svc__text { grid-column: 5 / span 4; grid-row: 1 / span 2; color: var(--soft); }
+.home .svc__more { grid-column: 2 / span 3; grid-row: 2; padding-right: var(--gutter); }
+.home .svc__text > p { max-width: 46ch; }
+.home .svc__side { grid-column: 9 / -1; grid-row: 1 / span 2; display: grid; gap: 1.5rem; justify-items: start; }
+.home .svc__num { display: grid; gap: 0.75rem; max-width: none; }
+.home .svc__fig {
+  display: block; margin-left: -0.04em; color: var(--white);
+  font-size: clamp(3.25rem, calc(96 * var(--u)), 8rem); line-height: 0.82; letter-spacing: -0.04em;
+  font-weight: 500; font-stretch: 75%; font-variant-numeric: lining-nums;
+}
+.home .svc__fig small { font-size: var(--step-lead); letter-spacing: -0.01em; font-stretch: 100%; font-weight: 450; margin-left: 0.35em; color: var(--soft); }
+.home .svc__what { font-size: var(--step-small); line-height: 1.45; color: var(--dim); max-width: 34ch; }
+.home .svc__link { color: var(--white); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.35); text-underline-offset: 0.45em; }
+.home .svc__link::after { content: " \2192"; content: " \2192" / ""; }
+@media (hover: hover) and (pointer: fine) {
+  .home .svc__link { transition: text-decoration-color var(--t-hover) ease; }
+  .home .svc__link:hover { text-decoration-color: currentColor; }
+}
+/* the small print under a row: the sample sheet's first findings, the published effects */
+.home .svc__sheet, .home .svc__fx { margin-top: 1.75rem; padding-top: 1.1rem; border-top: 1px dashed var(--line); max-width: 46ch; }
+.home .svc__sheet ol li + li { margin-top: 0.3em; }
+.home .svc__sheet { font-family: var(--mono); font-size: var(--label); line-height: 1.6; letter-spacing: 0.02em; color: var(--dim); }
+.home .svc__sheet p + p { margin-top: 0.25em; }
+.home .svc__sheet .svc__sheet-title { color: var(--soft); text-transform: uppercase; letter-spacing: 0.04em; }
+.home .svc__sheet ol { margin: 0.6rem 0 0; padding-left: 2.1em; }
+.home .svc__sheet .sev { color: var(--soft); }
+.home .svc__fx .effects { grid-template-columns: repeat(3, minmax(0, 6.5rem)); gap: var(--g); margin-top: 0; }
+.home .svc__fx .effects img { border-radius: 3px; }
+.home .svc__fx figcaption { font-family: var(--mono); font-size: var(--label); line-height: 1.35; letter-spacing: 0.02em; color: var(--dim); }
+.home .svc__fx .effects__note { margin-top: 0.9rem; font-size: var(--step-small); color: var(--dim); }
+
+/* numbers: one compact strip, the sources caveat kept word for word */
+.home .proof { padding-top: max(5rem, calc(140 * var(--u))); overflow: visible; display: block; }
+.home .proof__card { width: auto; margin: 0; padding: 0; background: none; color: var(--h-ink); transform: none; }
+.home .proof__title { color: var(--dim); text-align: left; }
+.home .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem var(--gutter); margin-top: 1.1rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.home .fig { font-size: clamp(2.75rem, calc(72 * var(--u)), 6rem); line-height: 0.95; font-weight: 500; font-stretch: 75%; letter-spacing: -0.035em; color: var(--white); }
+.home .fig small { font-size: var(--step-body); font-stretch: 100%; letter-spacing: 0; margin-left: 0.3em; color: var(--soft); }
+.home .figure p:not(.fig) { font-size: var(--step-small); color: var(--dim); max-width: 30ch; }
+.home .proof__note { margin: 2rem 0 0; text-align: left; max-width: 80ch; font-size: var(--step-small); line-height: 1.5; color: var(--dim); }
+.home .proof__note a { color: var(--soft); }
+
+/* how a first job goes: the slip printed on the dark ground */
+.home .howto { padding-top: max(6rem, calc(170 * var(--u))); }
+.home .howto__intro { position: sticky; top: 3rem; }
+.home .howto__intro p { margin-top: 1.5rem; color: var(--soft); max-width: 30ch; font-size: var(--step-lead); line-height: 1.3; letter-spacing: -0.012em; }
+.home .slip { background: #101114; color: var(--h-ink); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); padding-top: 1.75rem; }
+.home .slip__when { font-family: var(--mono); font-size: var(--label); font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; color: var(--dim); }
+.home .slip__row { font-size: var(--step-small); }
+.home .slip__row span:first-child::after { border-bottom: 2px dotted rgba(255, 255, 255, 0.26); }
+.home .slip__row a { color: var(--white); text-underline-offset: 0.3em; }
+.home .slip__total { background: var(--white); color: var(--ink); }
+.home .slip :focus-visible { outline-color: var(--yellow); }
+
+/* contact: the coupon in the dark, with the low sun's amber at one corner */
+.home .contact { padding-block: max(6rem, calc(170 * var(--u))); }
+.home .coupon {
+  background: radial-gradient(70% 140% at 0% 100%, rgba(255, 150, 70, 0.16), transparent 60%), #101114; color: var(--h-ink);
+}
+.home .coupon__left { border-right: 2px dotted rgba(255, 255, 255, 0.24); }
+.home .coupon__left p { color: var(--soft); }
+.home .coupon__right li::before { color: var(--dim); }
+.home .coupon .text-link { color: var(--white); font-weight: 500; text-decoration-color: rgba(255, 255, 255, 0.4); text-underline-offset: 0.3em; }
+.home .coupon :focus-visible { outline-color: var(--yellow); }
+
+.home .foot { background: var(--h-ground); border-top: 1px solid var(--line); }
+.home .foot__q { text-transform: uppercase; font-weight: 600; font-stretch: 75%; letter-spacing: -0.03em; line-height: 0.9; font-size: var(--t-sec); color: var(--white); }
+.home .foot__jobs a { color: var(--h-ink); }
+.home .foot__meta { font-family: var(--mono); font-size: var(--label); letter-spacing: 0.02em; color: var(--dim); }
+
+@media (max-width: 64rem) {
+  .home .svc { grid-template-rows: auto auto 1fr; }
+  .home .svc__title { grid-column: 2 / span 4; }
+  .home .svc__text { grid-column: 6 / -1; grid-row: 1 / span 2; }
+  .home .svc__more { grid-column: 2 / span 4; grid-row: 2 / span 2; }
+  .home .svc__side { grid-column: 6 / -1; grid-row: 3; margin-top: 2rem; }
+  .home .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 47.99rem) {
+  .home .svc { row-gap: 1.25rem; }
+  .home .svc__no { grid-column: 1 / -1; padding-top: 0; }
+  .home .svc__title { grid-column: 1 / -1; margin-top: -0.5rem; }
+  .home .svc { grid-template-rows: none; }
+  .home .svc__text, .home .svc__more, .home .svc__side { grid-column: 1 / -1; grid-row: auto; margin-top: 0; padding-right: 0; }
+  .home .svc__more { order: 1; }
+  .home .svc__side { order: 2; }
+  .home .svc__sheet, .home .svc__fx { margin-top: 0.25rem; }
+  .home .figures { grid-template-columns: 1fr; gap: 1.75rem; }
+  .home .howto__intro { position: static; }
+  .home .svc__fig { font-size: calc(72 * var(--u)); }
+  .home .coupon__left { border-right: 0; border-bottom: 2px dotted rgba(255, 255, 255, 0.24); }
+}
+
+/* Paper demos: a second shelf in the gallery that grows one tile at a time. */
+.home .gallery__head--sub { margin-top: clamp(4rem, 9vw, 9rem); }
+.home .mega--sub { font-size: clamp(2.4rem, 7.2vw, 7.5rem); }
+.home .papers__lead { position: relative; z-index: 1; max-width: 46ch; margin: 0 0 clamp(1.5rem, 3vw, 2.5rem); color: var(--dim); }
+.home .tiles--papers { grid-template-columns: 1fr; }
+.home .tile--wide { aspect-ratio: 1160 / 544; }
+.home .tile--wide .tile__media::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(to top, rgba(4, 4, 5, 0.85), transparent); }
+@media (max-width: 760px) { .home .tile--wide { aspect-ratio: 4 / 5; } }

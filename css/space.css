@@ -1,0 +1,429 @@
+/* space.css: the space concept page only; everything is scoped under body.sp.
+   Type is sized against the viewport width (N * 100vw / 1440, the atlas way);
+   one display face against small uppercase mono, warm white on blue-black.
+   Two modes: html.sp-live (one fixed WebGL canvas, pinned beats, fixed copy)
+   and the default (stills stacked as plain full-bleed images, same text). */
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../assets/fonts/InstrumentSans-wdth-wght.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+html:has(> body.sp) {
+  background: #06080b;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.sp {
+  --u: calc(100vw / 1440);
+  --pad: max(16px, calc(32 * var(--u)));
+  --ink: #fffde0;
+  --ink-2: rgba(255, 253, 224, 0.78);
+  --ink-3: rgba(255, 253, 224, 0.56);
+  --line: rgba(255, 253, 224, 0.3);
+  --bg: #06080b;
+  /* the closing section lands on the home site's own ground and ink (css/site.css);
+     space.js reads --paper so the shader's bloom ends on exactly this colour */
+  --paper: #f3f3ef;
+  --paper-ink: #121212;
+  --paper-muted: #55534d;
+  --paper-line: rgba(18, 18, 18, 0.16);
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --mono-size: clamp(10px, calc(11 * var(--u)), 12px);
+  --beat-h: 165vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+.sp *, .sp *::before, .sp *::after { box-sizing: border-box; }
+.sp a { color: inherit; }
+.sp ::selection { background: var(--ink); color: #06080b; }
+.sp :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* zero specificity, so the margins set on .sp-kicker, .sp-lead and friends below apply */
+:where(.sp) :where(p, h1, h2) { margin: 0; }
+
+.sp-skip {
+  position: fixed; left: var(--pad); top: 0.5rem; z-index: 40;
+  padding: 0.6rem 1rem; background: var(--ink); color: #06080b;
+  font: 600 0.875rem/1 var(--sans); text-decoration: none;
+  transform: translateY(-200%);
+}
+.sp-skip:focus { transform: none; }
+
+/* ------------------------------------------------------------------ mono */
+.sp-nav, .sp-kicker, .sp-hud, .sp-rail, .sp-source, .sp-foot {
+  font-family: var(--mono);
+  font-size: var(--mono-size);
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------ top bar: difference blend (artefakt) */
+.sp-head {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: calc(var(--pad) * 0.75) var(--pad);
+  mix-blend-mode: difference;
+  color: var(--ink);
+}
+.sp-wordmark {
+  font: 600 clamp(14px, calc(15 * var(--u)), 16px)/1 var(--sans);
+  letter-spacing: -0.01em; text-decoration: none; white-space: nowrap;
+}
+.sp-nav { display: flex; gap: clamp(14px, calc(28 * var(--u)), 32px); }
+.sp-nav a {
+  display: inline-flex; align-items: center; min-height: 2rem;
+  text-decoration: none; letter-spacing: 0.08em;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.85em) / 0 1px no-repeat;
+  transition: background-size 0.5s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sp-nav a:hover { background-size: 100% 1px; }
+}
+
+/* ------------------------------------------------------------------ the film (live) */
+.sp-canvas {
+  display: none;
+}
+.sp-live .sp-canvas {
+  display: block; position: fixed; top: 0; left: 0; z-index: 0;
+  width: 100%; height: 100vh; height: 100lvh;
+}
+
+.sp-film { position: relative; }
+.sp-live .sp-beat { position: relative; height: var(--beat-h); }
+/* the last beat runs longer: after its hold the sun blooms into the closing section */
+.sp-live .sp-beat:last-child { height: calc(var(--beat-h) + 65vh); }
+.sp-live .sp-beat__still { display: none; }
+/* until the canvas is drawing, the first still stands in for it as a poster,
+   framed exactly as the shader frames it (focus 60% 50%, 2.5% overscan),
+   then fades away over the live picture (artefakt .t-gl fade) */
+.sp-live .sp-beat:first-child .sp-beat__still {
+  display: block; position: fixed; inset: 0; z-index: 1;
+  opacity: 1; transition: opacity 1.1s ease, visibility 0s linear 1.1s;
+}
+.sp-live .sp-beat:first-child .sp-beat__still img { transform: scale(1.02564); transform-origin: 60% 50%; }
+.sp-live.sp-ready .sp-beat:first-child .sp-beat__still { opacity: 0; visibility: hidden; }
+
+.sp-beat__still img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: 60% 50%;
+}
+
+/* ------------------------------------------------------------------ copy */
+.sp-copy {
+  position: absolute; z-index: 2;
+  left: calc(112 * var(--u)); top: 0; bottom: 0;
+  width: calc(640 * var(--u));
+  display: flex; flex-direction: column; justify-content: center;
+  padding-bottom: 15vh;
+  pointer-events: none;
+}
+.sp-live .sp-copy { position: fixed; height: 100vh; height: 100svh; bottom: auto; }
+.sp-live .sp-beat:not([data-state="in"]) .sp-copy { visibility: hidden; transition: visibility 0s linear 0.9s; }
+.sp-copy a { pointer-events: auto; }
+
+.sp-kicker {
+  display: flex; align-items: center;
+  color: var(--ink-2);
+  margin-bottom: calc(26 * var(--u));
+}
+.sp-kicker::before {
+  content: ""; flex: 0 0 auto; width: calc(56 * var(--u)); min-width: 24px; height: 1px;
+  margin-right: 14px; background: var(--line);
+  transform-origin: 0 50%;
+}
+.sp-kicker__no { color: var(--ink-3); margin-right: 1.1em; }
+
+.sp-title {
+  font-family: var(--sans);
+  font-weight: 480;
+  font-stretch: 100%;
+  font-size: calc(128 * var(--u));
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-left: -0.05em;               /* optical: the cap's side bearing */
+  /* a faint warm bleed round the letters, as film does round bright shapes (the shader's halation) */
+  text-shadow: 0 0 0.22em rgba(255, 170, 110, 0.10);
+}
+.sp-beat--hero .sp-title {
+  font-size: calc(212 * var(--u));
+  font-weight: 460;
+  letter-spacing: -0.052em;
+  line-height: 0.8;
+}
+.sp-lead {
+  margin-top: calc(60 * var(--u));
+  margin-left: calc(4 * var(--u));
+  font-size: clamp(15px, calc(21 * var(--u)), 24px);
+  line-height: 1.32;
+  letter-spacing: -0.005em;
+  color: var(--ink-2);
+  max-width: 34em;
+}
+.sp-beat--hero .sp-lead { margin-top: calc(92 * var(--u)); }
+.sp-beat--hero .sp-kicker { margin-bottom: 0; }          /* the hero as approved: label close over the big title */
+.sp-note {
+  margin-top: calc(40 * var(--u));
+  margin-left: calc(4 * var(--u));
+  max-width: 40em;
+  font-size: clamp(12px, calc(13 * var(--u)), 14px);
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+/* live: the concept line sits low, like a credit, apart from the headline */
+@media (min-width: 701px) {
+  .sp-live .sp-note { position: absolute; left: 0; bottom: calc(var(--pad) + 52px); margin: 0 0 0 calc(4 * var(--u)); }
+}
+
+/* line-by-line reveal: each line slides in from under its own edge.
+   Scrolling down a beat's lines come up from below; scrolling back they come down from above. */
+.sp-ln { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.sp-title .sp-ln { padding-top: 0.04em; margin-top: -0.04em; }
+.sp-ln > span { display: inline-block; }
+.sp-live .sp-ln > span {
+  transform: translate3d(0, 108%, 0);
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.84, 0) calc(var(--d, 0) * 0.35ms);
+}
+.sp-live .sp-beat[data-state="above"] .sp-ln > span { transform: translate3d(0, -108%, 0); }
+.sp-live .sp-beat[data-state="in"] .sp-ln > span {
+  transform: none;
+  transition: transform 1.15s var(--ease) calc(120ms + var(--d, 0) * 1ms);
+}
+.sp-live .sp-kicker::before { transform: scaleX(0); transition: transform 0.5s ease; }
+.sp-live .sp-beat[data-state="in"] .sp-kicker::before { transform: none; transition: transform 1.4s var(--ease) 0.1s; }
+
+/* ------------------------------------------------------------------ HUD: hairline corners and mono lines */
+.sp-hud { display: none; }
+.sp-live .sp-hud {
+  display: block; position: fixed; inset: 0; z-index: 3; pointer-events: none;
+  color: var(--ink);
+  mix-blend-mode: difference;
+}
+.sp-corner { position: absolute; width: 14px; height: 14px; }
+.sp-corner::before, .sp-corner::after { content: ""; position: absolute; background: var(--ink); opacity: 0.7; }
+.sp-corner::before { width: 14px; height: 1px; }
+.sp-corner::after { width: 1px; height: 14px; }
+.sp-corner--tl { left: calc(var(--pad) * 0.5); top: calc(var(--pad) * 0.5 + 44px); }
+.sp-corner--tr { right: calc(var(--pad) * 0.5); top: calc(var(--pad) * 0.5 + 44px); }
+.sp-corner--bl { left: calc(var(--pad) * 0.5); bottom: calc(var(--pad) * 0.5); }
+.sp-corner--br { right: calc(var(--pad) * 0.5); bottom: calc(var(--pad) * 0.5); }
+.sp-corner--tl::before, .sp-corner--tl::after { left: 0; top: 0; }
+.sp-corner--tr::before, .sp-corner--tr::after { right: 0; top: 0; }
+.sp-corner--bl::before, .sp-corner--bl::after { left: 0; bottom: 0; }
+.sp-corner--br::before, .sp-corner--br::after { right: 0; bottom: 0; }
+
+.sp-hud__bl, .sp-hud__br { position: absolute; bottom: calc(var(--pad) + 6px); display: flex; }
+.sp-hud__bl { left: calc(var(--pad) + 14px); align-items: baseline; gap: 1.6em; }
+.sp-hud__br { right: calc(var(--pad) + 14px); flex-direction: column; align-items: flex-end; gap: 0.2em; bottom: calc(var(--pad) + 26px); }
+.sp-hud__count { font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+.sp-hud__of { opacity: 0.55; }
+.sp-hud__place { opacity: 0.75; }
+.sp-hud__row { display: flex; gap: 1.2em; font-variant-numeric: tabular-nums; }
+.sp-hud__k { opacity: 0.55; }
+
+.sp-cue {
+  position: absolute; left: 50%; bottom: calc(var(--pad) + 6px);
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  opacity: 0.72; transition: opacity 0.6s ease;
+}
+.sp-cue__line { width: 1px; height: 36px; background: linear-gradient(transparent, var(--ink)); }
+.sp-cue.is-off { opacity: 0; }
+
+/* scene rail: five ticks down the right edge, also keyboard links to each scene */
+.sp-rail { display: none; }
+.sp-live .sp-rail {
+  position: fixed; right: calc(var(--pad) + 2px); top: 50%; z-index: 4;
+  display: flex; flex-direction: column; gap: 2px;
+  transform: translateY(-50%);
+  mix-blend-mode: difference;
+  color: var(--ink);
+}
+.sp-rail a {
+  position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+  min-height: 24px; padding-left: 12px; text-decoration: none;
+}
+.sp-rail a span { opacity: 0; transform: translateX(6px); transition: opacity 0.4s ease, transform 0.6s var(--ease); font-variant-numeric: tabular-nums; }
+.sp-rail a::after { content: ""; width: 14px; height: 1px; background: var(--ink); opacity: 0.45; transition: width 0.6s var(--ease), opacity 0.4s ease; }
+.sp-rail a[aria-current="step"]::after { width: 28px; opacity: 1; }
+.sp-rail a[aria-current="step"] span, .sp-rail a:focus-visible span { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .sp-rail a:hover span { opacity: 1; transform: none; }
+}
+
+.sp-source {
+  position: fixed; right: calc(var(--pad) + 14px); bottom: calc(var(--pad) + 4px); z-index: 4;
+  text-decoration: none; color: var(--ink);
+  mix-blend-mode: difference;
+  display: none;
+}
+.sp-live .sp-source { display: inline-block; }
+.sp-source::after { content: " \2197"; }
+@media (hover: hover) and (pointer: fine) {
+  .sp-source:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+.sp-scrim { display: none; }
+
+/* the film has ended (the sun has bloomed): the HUD, rail and source link step aside */
+.sp-hud, .sp-rail, .sp-source, .sp-scrim { transition: opacity 0.6s ease, visibility 0s linear 0s; }
+.sp-ended .sp-hud, .sp-ended .sp-rail, .sp-ended .sp-source, .sp-ended .sp-scrim {
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
+
+/* ------------------------------------------------------------------ closing section: on the home site's paper */
+.sp-close {
+  position: relative; z-index: 2;
+  padding: calc(150 * var(--u)) 0 calc(140 * var(--u));
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+/* live: the canvas has already bloomed to this colour; a soft top edge hides any lag of the lerp */
+.sp-live .sp-close {
+  padding-top: calc(8vh + 72 * var(--u));
+  background: linear-gradient(to bottom, rgba(243, 243, 239, 0), var(--paper) 8vh);
+}
+.sp-close ::selection, .sp-foot ::selection { background: var(--paper-ink); color: var(--paper); }
+.sp-close :focus-visible, .sp-foot :focus-visible { outline-color: var(--paper-ink); }
+.sp-close__in { margin: 0 calc(112 * var(--u)); }
+.sp-close__kicker {
+  display: flex; align-items: center;
+  font-family: var(--mono); font-size: var(--mono-size); line-height: 1.45;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--paper-muted);
+  margin-bottom: calc(26 * var(--u));
+}
+.sp-close__kicker::before {
+  content: ""; flex: 0 0 auto; width: calc(56 * var(--u)); min-width: 24px; height: 1px;
+  margin-right: 14px; background: var(--paper-line);
+}
+.sp-close__no { margin-right: 1.1em; opacity: 0.7; }
+.sp-close__title {
+  font-weight: 480; font-stretch: 100%;
+  font-size: calc(128 * var(--u)); line-height: 0.86; letter-spacing: -0.045em;
+  text-transform: uppercase;
+  margin-left: -0.05em;
+}
+.sp-close__lead {
+  margin: calc(84 * var(--u)) 0 0 calc(4 * var(--u));
+  max-width: 30em;
+  font-size: clamp(15px, calc(21 * var(--u)), 24px); line-height: 1.32; letter-spacing: -0.005em;
+  color: var(--paper-muted);
+}
+.sp-close__list {
+  list-style: none; margin: calc(110 * var(--u)) 0 0; padding: 0;
+  border-bottom: 1px solid var(--paper-line);
+}
+.sp-close__list li { border-top: 1px solid var(--paper-line); }
+.sp-close__link {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto; align-items: baseline;
+  gap: calc(32 * var(--u));
+  padding: calc(30 * var(--u)) 0 calc(28 * var(--u));
+  text-decoration: none; color: inherit;
+}
+.sp-close__name {
+  font-size: calc(44 * var(--u)); font-weight: 470; line-height: 1; letter-spacing: -0.03em;
+}
+.sp-close__what { font-size: clamp(14px, calc(16 * var(--u)), 17px); line-height: 1.4; color: var(--paper-muted); }
+.sp-close__go {
+  font-family: var(--mono); font-size: clamp(14px, calc(18 * var(--u)), 20px);
+  transition: transform 0.6s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sp-close__link:hover .sp-close__go { transform: translateX(10px); }
+  .sp-close__link:hover .sp-close__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
+}
+
+/* ------------------------------------------------------------------ footer */
+.sp-foot {
+  position: relative; z-index: 2;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap;
+  padding: calc(var(--pad) * 2) var(--pad) var(--pad);
+  background: var(--paper);
+  border-top: 1px solid var(--paper-line);
+  color: var(--paper-muted);
+}
+.sp-foot__note { max-width: 46em; }
+.sp-foot__links { display: flex; gap: 1.6em; color: var(--paper-ink); }
+.sp-foot__links a { text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+  .sp-foot__links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+/* ------------------------------------------------------------------ stacked mode (no WebGL2, reduced motion, no JS) */
+.sp-beat { position: relative; }
+html:not(.sp-live) .sp-beat { min-height: 100vh; min-height: 100svh; overflow: hidden; }
+html:not(.sp-live) .sp-beat__still { position: absolute; inset: 0; }
+html:not(.sp-live) .sp-beat + .sp-beat { border-top: 1px solid rgba(255, 253, 224, 0.1); }
+
+/* ------------------------------------------------------------------ phone */
+@media (max-width: 700px) {
+  .sp { --u: calc(100vw / 390); --pad: 16px; --mono-size: 10.5px; }
+  .sp-head { padding: 14px var(--pad); }
+  .sp-nav { gap: 14px; }
+  .sp-copy {
+    left: var(--pad); right: var(--pad); width: auto;
+    top: auto; bottom: 0;
+    justify-content: flex-end;
+    padding-bottom: 62px;
+  }
+  .sp-live .sp-copy { top: auto; bottom: 0; height: auto; }
+  .sp-title { font-size: calc(62 * var(--u)); }
+  .sp-beat--hero .sp-title { font-size: calc(96 * var(--u)); }
+  .sp-kicker { margin-bottom: 16px; }
+  .sp-kicker::before { width: 24px; margin-right: 10px; }
+  .sp-lead { margin-top: 18px; font-size: 15px; }
+  .sp-note { margin-top: 18px; font-size: 10px; letter-spacing: 0.03em; }
+  /* hero: the concept line sits low, just above the HUD counter row, well apart from the paragraph */
+  .sp-beat--hero .sp-copy { padding-bottom: 130px; }
+  .sp-beat--hero .sp-lead { margin-top: 26px; }
+  .sp-beat--hero .sp-note { position: absolute; left: 0; right: 0; bottom: 52px; margin: 0; }
+  .sp-close { padding: 96px 0 88px; }
+  .sp-live .sp-close { padding-top: calc(8vh + 40px); }
+  .sp-close__in { margin: 0 var(--pad); }
+  .sp-close__kicker { margin-bottom: 16px; }
+  .sp-close__kicker::before { width: 24px; margin-right: 10px; }
+  .sp-close__title { font-size: calc(62 * var(--u)); }
+  .sp-close__lead { margin-top: 18px; font-size: 15px; }
+  .sp-close__list { margin-top: 48px; }
+  .sp-close__link { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; padding: 18px 0 17px; }
+  .sp-close__name { font-size: 24px; }
+  .sp-close__what { grid-column: 1; grid-row: 2; font-size: 14px; }
+  .sp-close__go { grid-column: 2; grid-row: 1; }
+  .sp-live .sp-scrim, html:not(.sp-live) .sp-beat::after {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; height: 62vh; z-index: 1; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(6, 8, 11, 0), rgba(6, 8, 11, 0.55) 45%, rgba(6, 8, 11, 0.82));
+  }
+  html:not(.sp-live) .sp-beat::after { content: ""; position: absolute; }
+  .sp-hud__br { display: none; }
+  .sp-cue { display: none; }
+  .sp-live .sp-rail { right: 6px; }
+  .sp-corner--tl, .sp-corner--tr { top: 56px; }
+}
+
+/* tall screens frame the stills further right, as the shader does (manifest "phone" focus) */
+@media (max-aspect-ratio: 1/1) {
+  .sp-beat:nth-child(1) .sp-beat__still img { object-position: 86% 50%; transform-origin: 86% 50%; }
+  .sp-beat:nth-child(2) .sp-beat__still img { object-position: 78% 50%; }
+  .sp-beat:nth-child(3) .sp-beat__still img { object-position: 70% 50%; }
+  .sp-beat:nth-child(4) .sp-beat__still img { object-position: 77% 50%; }
+  .sp-beat:nth-child(5) .sp-beat__still img { object-position: 70% 50%; }
+}

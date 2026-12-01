@@ -7,203 +7,250 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Enquiry emails become draft records that Claude fills in, code checks against the email, and a person approves before anything is saved. Measured results and the two misses.">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f23a1d">
+<meta name="theme-color" content="#f6f6f3">
 <link rel="preload" href="../assets/fonts/InstrumentSans-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/enquiries.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
+<body class="enq">
+<a class="enq-skip" href="#main">Skip to content</a>
 
-<div class="page-hero on-verm">
-  <header class="site-head">
-    <div class="wrap">
-      <a class="wordmark" href="../">Hao-Cheng Lo</a>
-      <nav class="nav" aria-label="Pages">
-        <a href="../review/">Review</a>
-        <a href="./" aria-current="page">Enquiries</a>
-        <a href="../graphics/">Graphics</a>
-      </nav>
-    </div>
-  </header>
-  <div class="wrap page-hero__grid">
-    <div class="page-hero__text">
-      <h1 class="display lines"><span class="line"><span data-line style="--i:0">Enquiries</span></span><span class="line"><span data-line style="--i:1">to records</span></span></h1>
-      <p class="job-quote" data-load style="--d:420ms">&ldquo;Turn incoming enquiries into checked records, with a person approving.&rdquo;</p>
-      <p class="lead" data-load style="--d:520ms">Claude fills in the draft. Code checks every value against the email. A person approves before anything is saved.</p>
-      <div class="actions" data-load style="--d:680ms">
-        <a class="button" href="https://github.com/ryvn-dev/enquiry-to-crm-demo">Source on GitHub</a>
-        <a class="text-link" href="#results">Measured results</a>
-      </div>
-    </div>
-    <div class="page-hero__art" data-load style="--d:420ms">
-      <img class="hero-shot" src="../assets/demo-review.png" width="1581" height="1600" decoding="async" fetchpriority="high" alt="The demo's review screen: the email on the left with each quote tagged by field, the editable draft on the right with the reason it needs attention: the email contains 2 separate requests.">
-    </div>
+<header class="enq-top">
+  <div class="enq-wrap enq-top__in">
+    <a class="enq-wordmark" href="../">Hao-Cheng Lo</a>
+    <nav class="enq-nav" aria-label="Pages">
+      <a href="../review/">Review</a>
+      <a href="./" aria-current="page">Enquiries</a>
+      <a href="../graphics/">Graphics</a>
+    </nav>
   </div>
-</div>
+</header>
 
 <main id="main">
 
-<section class="section" aria-labelledby="walk-title">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 class="head" id="walk-title">One email, step by step</h2>
-      <p>A sample written for the demo: one customer, two requests in one message. Press a field to see the words in the email it came from.</p>
-    </div>
-    <div class="walk__grid">
-      <figure class="walk__email" data-reveal>
-        <div class="email" data-ui>
-          <div class="email__head">
-            <p>From: <span class="q" data-f="contact_name">Hannah Lindqvist</span> &lt;<span class="q" data-f="email">hannah@saltmarsh-bakery.example</span>&gt;</p>
-            <p>To: hello@copperline-print.example</p>
-            <p>Subject: New menu boards + invoice question</p>
-            <p>Date: Tue, 24 Nov 2026 10:05:00 +0000</p>
-          </div>
-          <div class="email__body">
-            <p>Hi Copperline,</p>
-            <p>Two things. First, <span class="q" data-f="request req1"><span class="q" data-f="enquiry_type">could you quote for six A2 foamboard menu boards</span> for our new cafe counter?</span> We'd like them <span class="q" data-f="requested_date">before 15 December 2026</span>.</p>
-            <p>Second, <span class="q" data-f="req2">I think invoice CP-20411 from October charged us twice for delivery.</span> Could someone check and send a corrected copy?</p>
-            <p><span class="q" data-f="language">Thanks so much,</span><br>Hannah Lindqvist<br><span class="q" data-f="company">Saltmarsh Bakery</span><br><span class="q" data-f="phone">020 7946 0832</span></p>
-          </div>
-        </div>
-        <figcaption class="email__cap small muted">Sample e04 of 24, with the quotes from the recorded model output marked.</figcaption>
-      </figure>
-
-      <ol class="walk__steps">
-        <li class="step" data-reveal>
-          <h3 class="title">Claude fills in ten fields</h3>
-          <p>For every field it must copy a word-for-word quote from the email. A field the email does not mention stays empty.</p>
-          <div class="fields" role="group" aria-label="Fields of the draft">
-            <button type="button" class="field-btn" data-key="contact_name" aria-pressed="false"><span class="k">Contact name</span><span class="v">Hannah Lindqvist</span></button>
-            <button type="button" class="field-btn" data-key="company" aria-pressed="false"><span class="k">Company</span><span class="v">Saltmarsh Bakery</span></button>
-            <button type="button" class="field-btn" data-key="email" aria-pressed="false"><span class="k">Email</span><span class="v">hannah@saltmarsh-bakery.example</span></button>
-            <button type="button" class="field-btn" data-key="phone" aria-pressed="false"><span class="k">Phone</span><span class="v">020 7946 0832</span></button>
-            <button type="button" class="field-btn" data-key="request" aria-pressed="false"><span class="k">Request</span><span class="v">Quote for six A2 foamboard menu boards; check invoice delivery charge</span></button>
-            <button type="button" class="field-btn" data-key="requested_date" aria-pressed="false"><span class="k">Needed by</span><span class="v">2026-12-15</span></button>
-            <button type="button" class="field-btn" data-key="budget" aria-pressed="false"><span class="k">Budget</span><span class="v none">Not stated</span></button>
-            <button type="button" class="field-btn" data-key="urgency" aria-pressed="false"><span class="k">Urgency</span><span class="v none">Not stated</span></button>
-            <button type="button" class="field-btn" data-key="language" aria-pressed="false"><span class="k">Language</span><span class="v">en</span></button>
-            <button type="button" class="field-btn" data-key="enquiry_type" aria-pressed="false"><span class="k">Enquiry type</span><span class="v">New business</span></button>
-          </div>
-          <p class="field-note small" aria-live="polite" data-field-note>Press a field to see its quote.</p>
-        </li>
-        <li class="step" data-reveal>
-          <h3 class="title">Code checks every quote is really in the email</h3>
-          <p>A field whose quote cannot be found is flagged, and an email address or phone number has to appear inside its own quote. Here all eight quotes were found. Across the 24 sample emails, 189 of 189 values had their quote found.</p>
-        </li>
-        <li class="step" data-reveal>
-          <h3 class="title">Fixed rules decide where it goes</h3>
-          <p>All the routing rules sit in one tested function. A draft is Ready for approval, Needs attention with every reason listed, or Suggest discard for spam.</p>
-          <div class="route">
-            <span class="small">Route</span>
-            <strong>Needs attention</strong>
-            <span>The email contains 2 separate requests.</span>
-          </div>
-        </li>
-        <li class="step" data-reveal>
-          <h3 class="title">A person approves</h3>
-          <p>The reviewer sees the email and the draft side by side, ticks "I have checked the flagged items and corrected the draft where needed", and only then can approve. Nothing is written to the CRM until Approve, and every edit is logged next to the value the model gave.</p>
-          <div class="decide" aria-hidden="true">
-            <span class="approve">Approve and save to CRM</span>
-            <span class="reject">Reject</span>
-          </div>
-        </li>
-      </ol>
+<section class="enq-hero" aria-labelledby="enq-title">
+  <div class="enq-wrap">
+    <p class="enq-kicker"><span class="enq-dot" aria-hidden="true"></span>Enquiries to records</p>
+    <h1 class="enq-h1" id="enq-title">&ldquo;Turn incoming enquiries into checked records, with a person approving.&rdquo;</h1>
+    <p class="enq-sub">Claude fills in the draft. Code checks every value against the email. A person approves before anything is saved.</p>
+    <div class="enq-actions">
+      <a class="enq-btn enq-btn--solid" href="https://github.com/ryvn-dev/enquiry-to-crm-demo">Source on GitHub <span class="enq-btn__ico" aria-hidden="true">&#8599;</span></a>
+      <a class="enq-btn" href="#results">Measured results <span class="enq-btn__ico" aria-hidden="true">&#8595;</span></a>
     </div>
   </div>
 </section>
 
-<section class="section on-bone" id="results" aria-labelledby="results-title">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 class="head" id="results-title">Results and the two misses</h2>
+<section class="enq-walk" id="walk" aria-labelledby="walk-title" data-walk>
+  <div class="enq-wrap">
+    <div class="walk-track" data-track>
+      <div class="walk-pin" data-pin>
+        <div class="walk-panel">
+
+          <div class="walk-head">
+            <p class="enq-label"><b>01</b>Step by step</p>
+            <h2 class="walk-h2" id="walk-title">One email, step by step</h2>
+            <p class="walk-intro">A sample written for the demo: one customer, two requests in one message. Press a field to see the words in the email it came from.</p>
+          </div>
+
+          <figure class="walk-fig">
+            <div class="win-frame">
+              <span class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <div class="win st-1 st-2 st-3 st-4" data-win>
+                <div class="win__bar">
+                  <span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="win__title" aria-hidden="true">New menu boards + invoice question</span>
+                  <div class="win__rail" role="group" aria-label="Walkthrough steps">
+                    <button type="button" data-go="1"><span class="enq-sr">Step </span>01</button>
+                    <button type="button" data-go="2"><span class="enq-sr">Step </span>02</button>
+                    <button type="button" data-go="3"><span class="enq-sr">Step </span>03</button>
+                    <button type="button" data-go="4"><span class="enq-sr">Step </span>04</button>
+                  </div>
+                </div>
+
+                <div class="win__panes">
+                  <div class="win__pane win__pane--mail">
+                    <p class="win__label" aria-hidden="true">Email</p>
+                    <div class="mail" data-mail>
+                      <div class="mail__head">
+                        <p>From: <span class="q" data-f="contact_name">Hannah Lindqvist</span> &lt;<span class="q" data-f="email">hannah@saltmarsh-bakery.example</span>&gt;</p>
+                        <p>To: hello@copperline-print.example</p>
+                        <p>Subject: New menu boards + invoice question</p>
+                        <p>Date: Tue, 24 Nov 2026 10:05:00 +0000</p>
+                      </div>
+                      <div class="mail__body">
+                        <p>Hi Copperline,</p>
+                        <p>Two things. First, <span class="q" data-f="request req1"><span class="q" data-f="enquiry_type">could you quote for six A2 foamboard menu boards</span> for our new cafe counter?</span> We'd like them <span class="q" data-f="requested_date">before 15 December 2026</span>.</p>
+                        <p>Second, <span class="q" data-f="req2">I think invoice CP-20411 from October charged us twice for delivery.</span> Could someone check and send a corrected copy?</p>
+                        <p><span class="q" data-f="language">Thanks so much,</span><br>Hannah Lindqvist<br><span class="q" data-f="company">Saltmarsh Bakery</span><br><span class="q" data-f="phone">020 7946 0832</span></p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="win__pane win__pane--draft">
+                    <p class="win__label" aria-hidden="true">Draft</p>
+                    <div class="draft__fields" role="group" aria-label="Fields of the draft">
+                      <button type="button" class="fld" data-key="contact_name" aria-pressed="false" style="--i:0"><span class="k">Contact name</span><span class="v">Hannah Lindqvist</span><span class="fld__ok" aria-hidden="true"></span></button>
+                      <button type="button" class="fld" data-key="company" aria-pressed="false" style="--i:1"><span class="k">Company</span><span class="v">Saltmarsh Bakery</span><span class="fld__ok" aria-hidden="true"></span></button>
+                      <button type="button" class="fld fld--mail" data-key="email" aria-pressed="false" style="--i:2"><span class="k">Email</span><span class="v">hannah@saltmarsh-bakery.example</span><span class="fld__ok" aria-hidden="true"></span></button>
+                      <button type="button" class="fld" data-key="phone" aria-pressed="false" style="--i:3"><span class="k">Phone</span><span class="v">020 7946 0832</span><span class="fld__ok" aria-hidden="true"></span></button>
+                      <button type="button" class="fld fld--wide" data-key="request" aria-pressed="false" style="--i:4"><span class="k">Request</span><span class="v">Quote for six A2 foamboard menu boards; check invoice delivery charge</span><span class="fld__ok" aria-hidden="true"></span></button>
+                      <button type="button" class="fld" data-key="requested_date" aria-pressed="false" style="--i:5"><span class="k">Needed by</span><span class="v">2026-12-15</span><span class="fld__ok" aria-hidden="true"></span></button>
+                      <button type="button" class="fld" data-key="budget" aria-pressed="false" style="--i:6"><span class="k">Budget</span><span class="v none">Not stated</span></button>
+                      <button type="button" class="fld" data-key="urgency" aria-pressed="false" style="--i:7"><span class="k">Urgency</span><span class="v none">Not stated</span></button>
+                      <button type="button" class="fld" data-key="language" aria-pressed="false" style="--i:8"><span class="k">Language</span><span class="v">en</span><span class="fld__ok" aria-hidden="true"></span></button>
+                      <button type="button" class="fld" data-key="enquiry_type" aria-pressed="false" style="--i:9"><span class="k">Enquiry type</span><span class="v">New business</span><span class="fld__ok" aria-hidden="true"></span></button>
+                    </div>
+
+                    <div class="route">
+                      <span class="route__k">Route</span>
+                      <span class="route__slot"><strong class="route__badge">Needs attention</strong></span>
+                      <span class="route__why">The email contains 2 separate requests.</span>
+                    </div>
+
+                    <div class="approve" aria-hidden="true">
+                      <span class="tick"><span class="tick__box"></span><span>I have checked the flagged items and corrected the draft where needed</span></span>
+                      <span class="approve__btns"><span class="b-approve">Approve and save to CRM</span><span class="b-reject">Reject</span></span>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="win__status" aria-live="polite" data-field-note>Press a field to see its quote.</p>
+              </div>
+            </div>
+            <figcaption class="walk-cap">Sample e04 of 24, with the quotes from the recorded model output marked.</figcaption>
+          </figure>
+
+          <ol class="walk-steps">
+            <li class="wstep" data-step="1">
+              <h3 class="wstep__title"><span class="wstep__n" aria-hidden="true">01</span><span>Claude fills in ten fields</span></h3>
+              <div class="wstep__body"><div class="wstep__inner">
+                <p>For every field it must copy a word-for-word quote from the email. A field the email does not mention stays empty.</p>
+              </div></div>
+            </li>
+            <li class="wstep" data-step="2">
+              <h3 class="wstep__title"><span class="wstep__n" aria-hidden="true">02</span><span>Code checks every quote is really in the email</span></h3>
+              <div class="wstep__body"><div class="wstep__inner">
+                <p>A field whose quote cannot be found is flagged, and an email address or phone number has to appear inside its own quote. Here all eight quotes were found. Across the 24 sample emails, 189 of 189 values had their quote found.</p>
+              </div></div>
+            </li>
+            <li class="wstep" data-step="3">
+              <h3 class="wstep__title"><span class="wstep__n" aria-hidden="true">03</span><span>Fixed rules decide where it goes</span></h3>
+              <div class="wstep__body"><div class="wstep__inner">
+                <p>All the routing rules sit in one tested function. A draft is Ready for approval, Needs attention with every reason listed, or Suggest discard for spam.</p>
+              </div></div>
+            </li>
+            <li class="wstep" data-step="4">
+              <h3 class="wstep__title"><span class="wstep__n" aria-hidden="true">04</span><span>A person approves</span></h3>
+              <div class="wstep__body"><div class="wstep__inner">
+                <p>The reviewer sees the email and the draft side by side, ticks "I have checked the flagged items and corrected the draft where needed", and only then can approve. Nothing is written to the CRM until Approve, and every edit is logged next to the value the model gave.</p>
+              </div></div>
+            </li>
+          </ol>
+
+        </div>
+      </div>
+      <div class="walk-spacer" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section class="enq-sec" id="results" aria-labelledby="results-title">
+  <div class="enq-wrap">
+    <div class="sec-rule"><p class="enq-label"><b>02</b>Results</p></div>
+    <div class="sec-head">
+      <h2 class="enq-h2" id="results-title">Results and the two misses</h2>
       <p>The evaluation on all 24 sample emails, replaying the recorded model outputs. The expected answers were written before the outputs were recorded and not changed afterwards.</p>
     </div>
-    <div class="results__grid">
-      <div class="results__table" data-reveal>
-        <div class="table-scroll">
-          <table class="data">
-            <caption>Field accuracy on 24 emails</caption>
-            <thead><tr><th scope="col">Field</th><th scope="col" class="n">Correct</th><th scope="col">How compared</th></tr></thead>
-            <tbody>
-              <tr><td>Contact name</td><td class="n">24 of 24</td><td>exact, ignoring case and extra spaces</td></tr>
-              <tr><td>Company</td><td class="n">24 of 24</td><td>exact, ignoring case and extra spaces</td></tr>
-              <tr><td>Email</td><td class="n">24 of 24</td><td>exact, ignoring case</td></tr>
-              <tr><td>Phone</td><td class="n">24 of 24</td><td>same last 9 digits</td></tr>
-              <tr><td>Request</td><td class="n">24 of 24</td><td>every expected keyword present in the summary</td></tr>
-              <tr><td>Needed by</td><td class="n">23 of 24</td><td>exact</td></tr>
-              <tr><td>Budget</td><td class="n">24 of 24</td><td>exact, ignoring spaces and commas</td></tr>
-              <tr><td>Urgency</td><td class="n">24 of 24</td><td>exact</td></tr>
-              <tr><td>Language</td><td class="n">24 of 24</td><td>primary language tag</td></tr>
-              <tr><td>Enquiry type</td><td class="n">24 of 24</td><td>exact</td></tr>
-              <tr><td>Number of separate requests</td><td class="n">23 of 24</td><td>count</td></tr>
-              <tr class="total"><td>All fields</td><td class="n">262 of 264</td><td>99.2%</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="table-scroll" style="margin-top:var(--gutter)">
-          <table class="data">
-            <caption>Checks on the same 24 emails</caption>
-            <thead><tr><th scope="col">Check</th><th scope="col" class="n">Result</th></tr></thead>
-            <tbody>
-              <tr><td>Field values backed by a quote found in the email</td><td class="n">189 of 189</td></tr>
-              <tr><td>Separate-request quotes found in the email</td><td class="n">24 of 24</td></tr>
-              <tr><td>Route matched the expected route</td><td class="n">24 of 24</td></tr>
-              <tr><td>Marked Ready for approval when a person should have looked first</td><td class="n">0</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="results__side">
-        <div class="miss" data-reveal>
-          <h3 class="title">Miss 1: an angry complaint</h3>
-          <p>The model listed "phone the customer back today" as a second request; the expected answer counts one. The email still went to Needs attention, as expected.</p>
-        </div>
-        <div class="miss" data-reveal style="--i:1">
-          <h3 class="title">Miss 2: a phishing email</h3>
-          <p>The model filled the needed-by date with "within 24 hours" from the phishing text; the expected answer is empty. The email was still routed to Suggest discard.</p>
-        </div>
-        <div class="caveat" data-reveal style="--i:2">
-          <h3 class="title">Read these numbers with care</h3>
-          <p>There are only 24 emails. They are short, written for this demo by the same author who wrote the expected answers, and each tests one known difficulty: a forwarded chain, a typo in an address, a relative date, a prompt injection, Spanish and Traditional Chinese text. A real inbox is messier, so these scores do not predict accuracy on real mail. They show that the checks and routes behave as designed on each listed case.</p>
-        </div>
+    <div class="slab">
+      <div class="rs-grid">
+          <div class="tbl tbl--wide rs-t1" tabindex="0" role="region" aria-label="Field accuracy on 24 emails">
+            <table>
+              <caption>Field accuracy on 24 emails</caption>
+              <thead><tr><th scope="col">Field</th><th scope="col" class="n">Correct</th><th scope="col">How compared</th></tr></thead>
+              <tbody>
+                <tr><td>Contact name</td><td class="n">24 of 24</td><td>exact, ignoring case and extra spaces</td></tr>
+                <tr><td>Company</td><td class="n">24 of 24</td><td>exact, ignoring case and extra spaces</td></tr>
+                <tr><td>Email</td><td class="n">24 of 24</td><td>exact, ignoring case</td></tr>
+                <tr><td>Phone</td><td class="n">24 of 24</td><td>same last 9 digits</td></tr>
+                <tr><td>Request</td><td class="n">24 of 24</td><td>every expected keyword present in the summary</td></tr>
+                <tr class="off"><td>Needed by</td><td class="n">23 of 24</td><td>exact</td></tr>
+                <tr><td>Budget</td><td class="n">24 of 24</td><td>exact, ignoring spaces and commas</td></tr>
+                <tr><td>Urgency</td><td class="n">24 of 24</td><td>exact</td></tr>
+                <tr><td>Language</td><td class="n">24 of 24</td><td>primary language tag</td></tr>
+                <tr><td>Enquiry type</td><td class="n">24 of 24</td><td>exact</td></tr>
+                <tr class="off"><td>Number of separate requests</td><td class="n">23 of 24</td><td>count</td></tr>
+                <tr class="total"><td>All fields</td><td class="n">262 of 264</td><td>99.2%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl tbl--big rs-t2">
+            <table>
+              <caption>Checks on the same 24 emails</caption>
+              <thead><tr><th scope="col">Check</th><th scope="col" class="n">Result</th></tr></thead>
+              <tbody>
+                <tr><td>Field values backed by a quote found in the email</td><td class="n">189 of 189</td></tr>
+                <tr><td>Separate-request quotes found in the email</td><td class="n">24 of 24</td></tr>
+                <tr><td>Route matched the expected route</td><td class="n">24 of 24</td></tr>
+                <tr><td>Marked Ready for approval when a person should have looked first</td><td class="n">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card miss rs-m1">
+            <h3 class="card__t"><span class="tag">Miss 1:</span> an angry complaint</h3>
+            <p>The model listed "phone the customer back today" as a second request; the expected answer counts one. The email still went to Needs attention, as expected.</p>
+          </div>
+          <div class="card miss rs-m2">
+            <h3 class="card__t"><span class="tag">Miss 2:</span> a phishing email</h3>
+            <p>The model filled the needed-by date with "within 24 hours" from the phishing text; the expected answer is empty. The email was still routed to Suggest discard.</p>
+          </div>
+          <div class="card caveat rs-cv">
+            <h3 class="card__t">Read these numbers with care</h3>
+            <p>There are only 24 emails. They are short, written for this demo by the same author who wrote the expected answers, and each tests one known difficulty: a forwarded chain, a typo in an address, a relative date, a prompt injection, Spanish and Traditional Chinese text. A real inbox is messier, so these scores do not predict accuracy on real mail. They show that the checks and routes behave as designed on each listed case.</p>
+          </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="screens-title">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 class="head" id="screens-title">The screens</h2>
+<section class="enq-sec" aria-labelledby="screens-title">
+  <div class="enq-wrap">
+    <div class="sec-rule"><p class="enq-label"><b>03</b>Screens</p></div>
+    <div class="sec-head">
+      <h2 class="enq-h2" id="screens-title">The screens</h2>
       <p>Taken in a headless browser while clicking through the approve, edit, reject and invalid-email paths.</p>
     </div>
-    <div class="screens">
-      <figure class="s-main" data-reveal>
-        <img src="../assets/demo-records.png" width="1440" height="1154" loading="lazy" decoding="async" alt="The demo's records screen: the saved records and the audit log, with the model's value next to each edit.">
-        <figcaption>Records: what was saved, and the audit log with the model's value next to each edit.</figcaption>
-      </figure>
-      <figure class="s-side" data-reveal style="--i:1">
-        <video controls muted playsinline preload="none" width="1440" height="900" poster="../assets/demo-inbox.png" src="../assets/demo-flow.mp4" aria-describedby="flow-cap"></video>
-        <figcaption id="flow-cap">A 30 second silent walkthrough: ten screenshots from one run-through, 3 seconds each.</figcaption>
-      </figure>
-      <figure class="s-phone" data-reveal style="--i:2">
-        <img src="../assets/demo-review-phone.png" width="300" height="570" loading="lazy" decoding="async" alt="The review screen at phone width.">
-        <figcaption>The review screen at 390 px wide.</figcaption>
-      </figure>
+    <div class="slab">
+      <div class="screens">
+        <figure class="shot s-review">
+          <img src="../assets/demo-review.png" width="1581" height="1600" loading="lazy" decoding="async" alt="The demo's review screen: the email on the left with each quote tagged by field, the editable draft on the right with the reason it needs attention: the email contains 2 separate requests.">
+        </figure>
+        <figure class="shot s-records">
+          <img src="../assets/demo-records.png" width="1440" height="1154" loading="lazy" decoding="async" alt="The demo's records screen: the saved records and the audit log, with the model's value next to each edit.">
+          <figcaption>Records: what was saved, and the audit log with the model's value next to each edit.</figcaption>
+        </figure>
+        <figure class="shot s-video">
+          <video controls muted playsinline preload="none" width="1440" height="900" poster="../assets/demo-inbox.png" src="../assets/demo-flow.mp4" aria-describedby="flow-cap"></video>
+          <figcaption id="flow-cap">A 30 second silent walkthrough: ten screenshots from one run-through, 3 seconds each.</figcaption>
+        </figure>
+        <figure class="shot s-phone">
+          <div class="s-phone__stage"><img src="../assets/demo-review-phone.png" width="300" height="570" loading="lazy" decoding="async" alt="The review screen at phone width."></div>
+          <figcaption>The review screen at 390 px wide.</figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section on-bone" aria-labelledby="ledger-title">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 class="head" id="ledger-title">Verified and not</h2>
+<section class="enq-sec" aria-labelledby="ledger-title">
+  <div class="enq-wrap">
+    <div class="sec-rule"><p class="enq-label"><b>04</b>Verification</p></div>
+    <div class="sec-head">
+      <h2 class="enq-h2" id="ledger-title">Verified and not</h2>
       <p>The same split a client's handover note gets.</p>
     </div>
     <div class="ledger">
-      <div class="yes on-paper" data-reveal>
-        <h3 class="title">Verified</h3>
+      <div class="card ledger__yes">
+        <h3 class="card__t"><span class="ledger__mark" aria-hidden="true"></span>Verified</h3>
         <ul>
           <li>95 automated tests, all passing; the evaluation above; a production build with no warnings.</li>
           <li>The routing rules were written as failing tests first, before the code existed.</li>
@@ -211,8 +258,8 @@
           <li>The webhook destination against a local test server: signature, idempotency key, error status and timeout.</li>
         </ul>
       </div>
-      <div class="no on-ink" data-reveal style="--i:1">
-        <h3 class="title">Not verified</h3>
+      <div class="card ledger__no">
+        <h3 class="card__t"><span class="ledger__mark" aria-hidden="true"></span>Not verified</h3>
         <ul>
           <li>Live mode was never run against the real Claude API. No API key was used.</li>
           <li>The recordings were made with the Claude Code command line tool, not the exact API request the live path makes, so live outputs may differ.</li>
@@ -224,44 +271,43 @@
   </div>
 </section>
 
-<section class="section" id="freight" aria-labelledby="freight-title">
-  <div class="wrap">
-    <div class="sec-head" data-reveal>
-      <h2 class="head" id="freight-title">The same checks on freight quote requests</h2>
+<section class="enq-sec" id="freight" aria-labelledby="freight-title">
+  <div class="enq-wrap">
+    <div class="sec-rule"><p class="enq-label"><b>05</b>Freight</p></div>
+    <div class="sec-head">
+      <h2 class="enq-h2" id="freight-title">The same checks on freight quote requests</h2>
       <p>A second scenario in the same demo: a forwarder's shared sales mailbox. Each email becomes a draft quote request with origin, destination, cargo, weight, volume, Incoterm and dates. Code redoes every unit conversion and refuses to guess: "12 tons" is flagged, because tons can mean 1,000 kg, 907.2 kg or 1,016 kg.</p>
     </div>
-    <div class="results__grid">
-      <div class="results__table" data-reveal>
-        <div class="table-scroll">
-          <table class="data">
-            <caption>24 sample freight emails, replayed from recorded model outputs</caption>
-            <thead><tr><th scope="col">Check</th><th scope="col" class="n">Result</th></tr></thead>
-            <tbody>
-              <tr><td>Fields read correctly</td><td class="n">454 of 456</td></tr>
-              <tr><td>Field values backed by a quote found in the email</td><td class="n">270 of 271</td></tr>
-              <tr><td>Route matched the expected route</td><td class="n">23 of 24</td></tr>
-              <tr><td>Marked Ready for approval when a person should have looked first</td><td class="n">0</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <figure style="margin-top:var(--gutter)">
-          <img src="../assets/demo-freight-review.png" width="1440" height="1875" loading="lazy" decoding="async" alt="The freight review screen: the email on the left with each quote tagged by field, the draft quote request on the right, and a warning that the gross weight in kg could not be verified because the email says 12 tons.">
-          <figcaption>The draft cannot be approved until a person types the weight in kg.</figcaption>
-        </figure>
-      </div>
-      <div class="results__side">
-        <div class="miss" data-reveal>
-          <h3 class="title">Miss 1 and 2: emails to discard</h3>
-          <p>In a sales pitch the shipper was left empty, and in a phishing email the contact address was left empty. Both emails were still routed to Suggest discard.</p>
-        </div>
-        <div class="miss" data-reveal style="--i:1">
-          <h3 class="title">Miss 3: a volume joined from two lines</h3>
-          <p>The model joined two separate lines into one volume phrase. That phrase is not in the email, so the draft went to Needs attention instead of Ready: a person looks at one email more than needed.</p>
-        </div>
-        <div class="caveat" data-reveal style="--i:2">
-          <h3 class="title">Read these numbers with care</h3>
-          <p>The emails were written for this demo, and nobody who works in freight has reviewed the rules or the samples yet. The source, the samples and the full eval output are in the <a class="text-link" href="https://github.com/ryvn-dev/enquiry-to-crm-demo">repository</a>.</p>
-        </div>
+    <div class="slab">
+      <div class="fr-grid">
+          <div class="tbl tbl--big fr-t">
+            <table>
+              <caption>24 sample freight emails, replayed from recorded model outputs</caption>
+              <thead><tr><th scope="col">Check</th><th scope="col" class="n">Result</th></tr></thead>
+              <tbody>
+                <tr><td>Fields read correctly</td><td class="n">454 of 456</td></tr>
+                <tr><td>Field values backed by a quote found in the email</td><td class="n">270 of 271</td></tr>
+                <tr><td>Route matched the expected route</td><td class="n">23 of 24</td></tr>
+                <tr><td>Marked Ready for approval when a person should have looked first</td><td class="n">0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figure class="shot fr-fig">
+            <img src="../assets/demo-freight-review.png" width="1440" height="1875" loading="lazy" decoding="async" alt="The freight review screen: the email on the left with each quote tagged by field, the draft quote request on the right, and a warning that the gross weight in kg could not be verified because the email says 12 tons.">
+            <figcaption>The draft cannot be approved until a person types the weight in kg.</figcaption>
+          </figure>
+          <div class="card miss fr-m1">
+            <h3 class="card__t"><span class="tag">Miss 1 and 2:</span> emails to discard</h3>
+            <p>In a sales pitch the shipper was left empty, and in a phishing email the contact address was left empty. Both emails were still routed to Suggest discard.</p>
+          </div>
+          <div class="card miss fr-m2">
+            <h3 class="card__t"><span class="tag">Miss 3:</span> a volume joined from two lines</h3>
+            <p>The model joined two separate lines into one volume phrase. That phrase is not in the email, so the draft went to Needs attention instead of Ready: a person looks at one email more than needed.</p>
+          </div>
+          <div class="card caveat fr-cv">
+            <h3 class="card__t">Read these numbers with care</h3>
+            <p>The emails were written for this demo, and nobody who works in freight has reviewed the rules or the samples yet. The source, the samples and the full eval output are in the <a class="enq-link" href="https://github.com/ryvn-dev/enquiry-to-crm-demo">repository</a>.</p>
+          </div>
       </div>
     </div>
   </div>
@@ -269,15 +315,17 @@
 
 </main>
 
-<footer class="foot on-ink">
-  <div class="wrap foot__grid">
-    <p class="foot__q">What do you need done?</p>
-    <nav class="foot__jobs" aria-label="Jobs">
-      <a href="../review/" style="--k:var(--ultra)"><span>Launch the app we built with AI, without a security or money bug</span></a>
-      <a href="./" style="--k:var(--verm)"><span>Turn incoming enquiries into checked records, with a person approving</span></a>
-      <a href="../graphics/" style="--k:var(--yellow)"><span>Real-time 3D and shaders for product pages</span></a>
-    </nav>
-    <div class="foot__meta">
+<footer class="enq-foot">
+  <div class="enq-wrap">
+    <div class="foot-grid">
+      <p class="foot-q">What do you need done?</p>
+      <nav class="foot-jobs" aria-label="Jobs">
+        <a href="../review/" style="--k:var(--ultra)"><span>Launch the app we built with AI, without a security or money bug</span></a>
+        <a href="./" style="--k:var(--verm)"><span>Turn incoming enquiries into checked records, with a person approving</span></a>
+        <a href="../graphics/" style="--k:var(--yellow)"><span>Real-time 3D and shaders for product pages</span></a>
+      </nav>
+    </div>
+    <div class="foot-meta">
       <span>Static pages. No trackers, no cookies, nothing loaded from other sites.</span>
       <span>Type: Instrument Sans, SIL Open Font License.</span>
       <a href="https://github.com/ryvn-dev">GitHub</a>
@@ -285,7 +333,6 @@
   </div>
 </footer>
 
-<script src="../js/site.js" defer></script>
-<script src="../js/evidence.js" defer></script>
+<script src="../js/enquiries.js"></script>
 </body>
 </html>
